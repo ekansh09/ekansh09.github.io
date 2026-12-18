@@ -44,16 +44,6 @@ const PROFILES = [
   {label: 'GitHub', href: LINKS.github},
 ];
 
-/** A run-in label at the start of a paragraph, as in "Abstract" or "Keywords". */
-function RunIn({children}: {children: string}) {
-  return (
-    <Text type="inherit" color="primary" weight="semibold">
-      {children}
-      {'\u2002'}
-    </Text>
-  );
-}
-
 const ROLE_ID = 'portrait-role';
 // Each role holds long enough to read, then leaves before the next arrives.
 const ROLE_HOLD_MS = 1300;
@@ -201,7 +191,6 @@ export function Hero({onContact}: {onContact: OpenContact}) {
             </VStack>
 
             <Text type="large" as="p" display="block" textWrap="pretty">
-              <RunIn>Abstract</RunIn>
               {HERO.abstract}
             </Text>
 
