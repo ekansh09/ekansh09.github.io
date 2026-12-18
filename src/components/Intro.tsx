@@ -56,9 +56,9 @@ function RunIn({children}: {children: string}) {
 
 const ROLE_ID = 'portrait-role';
 // Each role holds long enough to read, then leaves before the next arrives.
-const ROLE_HOLD_MS = 2000;
-const ROLE_OUT_MS = 200;
-const ROLE_IN_MS = 360;
+const ROLE_HOLD_MS = 1300;
+const ROLE_OUT_MS = 150;
+const ROLE_IN_MS = 260;
 const ROLE_EASE = 'cubic-bezier(0.2, 0, 0, 1)';
 // After this many passes the label rests on the first role, so it does not
 // move beside the reader for the whole visit.
