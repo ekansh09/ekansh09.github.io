@@ -18,9 +18,9 @@ import {themes, defaultThemeSlug} from '../astryx-themes';
 import {NAV, PERSON} from '../data/site';
 import {About, Hero} from './Intro';
 import {News, Research} from './Research';
-import {Background, ClosingCall, Consulting, SiteFooter} from './Practice';
+import {Background, Consulting, SiteFooter} from './Practice';
 import {ContactDialog} from './ContactDialog';
-import {MotionRoot, ScrollProgress, useActiveSection} from './motion';
+import {useActiveSection} from './useActiveSection';
 
 const SECTION_IDS = NAV.map(item => item.id);
 
@@ -87,7 +87,7 @@ export default function Portfolio() {
   };
 
   const brand = (
-    <Link href="/" color="primary" weight="semibold" type="large">
+    <Link href="/" color="primary" weight="medium" type="large">
       {PERSON.name}
     </Link>
   );
@@ -114,7 +114,7 @@ export default function Portfolio() {
             icon={<Icon icon={MODE_ICON[mode]} size="sm" />}
             onClick={cycle}
           />
-          <Button label="Get in touch" variant="primary" size="sm" onClick={() => openContact()} />
+          <Button label="Get in touch" size="sm" onClick={() => openContact()} />
         </HStack>
       }
     />
@@ -150,25 +150,20 @@ export default function Portfolio() {
 
   return (
     <Theme theme={themes[defaultThemeSlug]} mode={mode}>
-      <MotionRoot>
-      <ScrollProgress />
       <AppShell height="auto" variant="surface" topNav={topNav} mobileNav={mobileNav}>
         <Layout
           height="auto"
           contentWidth={1200}
           content={
             <LayoutContent padding={6}>
-              <VStack gap={10}>
-                <Hero onContact={openContact} mode={mode} />
-                <VStack gap={10} paddingBlockEnd={8}>
-                  <About onContact={openContact} />
-                  <Research />
-                  <News />
-                  <Consulting onContact={openContact} />
-                  <Background />
-                  <ClosingCall onContact={openContact} mode={mode} />
-                  <SiteFooter />
-                </VStack>
+              <VStack gap={10} paddingBlockEnd={8}>
+                <Hero onContact={openContact} />
+                <About onContact={openContact} />
+                <Research />
+                <News />
+                <Consulting onContact={openContact} />
+                <Background />
+                <SiteFooter onContact={openContact} />
               </VStack>
             </LayoutContent>
           }
@@ -182,7 +177,6 @@ export default function Portfolio() {
           />
         )}
       </AppShell>
-      </MotionRoot>
     </Theme>
   );
 }

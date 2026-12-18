@@ -6,9 +6,8 @@ Personal site of Ekansh Chauhan, AI Engineer & Cancer Researcher: research, publ
 
 - [Astro](https://astro.build) renders the page to static HTML at build time.
 - React 19 with the [Astryx](https://www.npmjs.com/package/@astryxdesign/core) design system for every component. The page hydrates when the browser is idle, for the contact form, mobile menu and colour-mode toggle.
-- A local Astryx theme, `src/themes/portfolio`, sets a haematoxylin-indigo accent, warm paper surfaces, fluid display type, Newsreader headings and Figtree body text (both self-hosted and preloaded).
-- [Motion](https://motion.dev) (`motion/react`) for scroll reveals, the reading-progress bar, the timeline, hover and tilt effects and the expertise marquee. The helpers live in `src/components/motion.tsx`. Everything respects the reader's reduced-motion setting, and no content is hidden in the prerendered HTML.
-- `src/components/TissueCanvas.tsx` draws the hero's animated stained-tissue field with its segmentation lens on a canvas. It pauses off screen and in background tabs.
+- A local Astryx theme, `src/themes/portfolio`, sets the page like a printed research paper: warm paper and black ink, one haematoxylin-violet accent, Newsreader for headings and reading text, Figtree for the interface (both self-hosted and preloaded).
+- The page reads like a paper: a title block with author line, affiliations, abstract and keywords; numbered sections; publications as a numbered reference list. There is no decorative animation.
 - GitHub Actions builds the site and publishes it to GitHub Pages on every push to `main`.
 
 ## Editing content

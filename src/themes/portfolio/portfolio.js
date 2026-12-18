@@ -32,16 +32,16 @@ export const portfolioTheme = {
     "--font-size-4xl": "2.1875rem",
     "--font-size-5xl": "2.625rem",
     "--text-heading-1-size": "var(--font-size-2xl)",
-    "--text-heading-1-weight": "var(--font-weight-medium)",
+    "--text-heading-1-weight": "var(--font-weight-normal)",
     "--text-heading-1-leading": "1.3333",
     "--text-heading-2-size": "var(--font-size-xl)",
-    "--text-heading-2-weight": "var(--font-weight-medium)",
+    "--text-heading-2-weight": "var(--font-weight-normal)",
     "--text-heading-2-leading": "1.4",
     "--text-heading-3-size": "var(--font-size-lg)",
-    "--text-heading-3-weight": "var(--font-weight-semibold)",
+    "--text-heading-3-weight": "var(--font-weight-medium)",
     "--text-heading-3-leading": "1.4118",
     "--text-heading-4-size": "var(--font-size-base)",
-    "--text-heading-4-weight": "var(--font-weight-bold)",
+    "--text-heading-4-weight": "var(--font-weight-medium)",
     "--text-heading-4-leading": "1.4286",
     "--text-heading-5-size": "var(--font-size-sm)",
     "--text-heading-5-weight": "var(--font-weight-semibold)",
@@ -52,9 +52,9 @@ export const portfolioTheme = {
     "--text-body-size": "var(--font-size-base)",
     "--text-body-weight": "var(--font-weight-normal)",
     "--text-body-leading": "1.4286",
-    "--text-large-size": "var(--font-size-lg)",
-    "--text-large-weight": "var(--font-weight-semibold)",
-    "--text-large-leading": "1.4118",
+    "--text-large-size": "1.1875rem",
+    "--text-large-weight": "var(--font-weight-normal)",
+    "--text-large-leading": "1.6",
     "--text-label-size": "var(--font-size-base)",
     "--text-label-weight": "var(--font-weight-medium)",
     "--text-label-leading": "1.4286",
@@ -64,15 +64,15 @@ export const portfolioTheme = {
     "--text-supporting-size": "var(--font-size-sm)",
     "--text-supporting-weight": "var(--font-weight-normal)",
     "--text-supporting-leading": "1.6667",
-    "--text-display-1-size": "clamp(2.6rem, 1.55rem + 4.4vw, 5.4rem)",
+    "--text-display-1-size": "clamp(2.5rem, 1.6rem + 3.6vw, 4.5rem)",
     "--text-display-1-weight": "var(--font-weight-normal)",
-    "--text-display-1-leading": "1.02",
-    "--text-display-2-size": "clamp(2.15rem, 1.45rem + 2.9vw, 3.9rem)",
+    "--text-display-1-leading": "1.06",
+    "--text-display-2-size": "clamp(2.125rem, 1.5rem + 2.5vw, 3.5rem)",
     "--text-display-2-weight": "var(--font-weight-normal)",
-    "--text-display-2-leading": "1.08",
-    "--text-display-3-size": "clamp(1.75rem, 1.3rem + 1.7vw, 2.75rem)",
+    "--text-display-2-leading": "1.1",
+    "--text-display-3-size": "clamp(1.625rem, 1.3rem + 1.3vw, 2.25rem)",
     "--text-display-3-weight": "var(--font-weight-normal)",
-    "--text-display-3-leading": "1.14",
+    "--text-display-3-leading": "1.2",
     "--duration-fast-min": "95ms",
     "--duration-fast": "125ms",
     "--duration-fast-max": "165ms",
@@ -170,11 +170,11 @@ export const portfolioTheme = {
     "--color-data-gray-3": "light-dark(#919191, #919191)",
     "--color-data-gray-4": "light-dark(#6a6a6a, #6a6a6a)",
     "--color-data-gray-5": "light-dark(#474747, #474747)",
-    "--color-background-surface": "light-dark(#fbfaf7, #111116)",
-    "--color-background-body": "light-dark(#f4f2ec, #0b0b0f)",
-    "--color-background-card": "light-dark(#ffffff, #17171d)",
-    "--color-background-popover": "light-dark(#ffffff, #1b1b22)",
-    "--color-background-muted": "light-dark(#f1eee6, #18181f)",
+    "--color-background-surface": "light-dark(#f5f3ee, #121214)",
+    "--color-background-body": "light-dark(#f5f3ee, #121214)",
+    "--color-background-card": "light-dark(#fbfaf7, #18181b)",
+    "--color-background-popover": "light-dark(#fbfaf7, #1c1c20)",
+    "--color-background-muted": "light-dark(#eeebe3, #1a1a1e)",
     "--color-background-inverted": "light-dark(#1b1b1b, #ffffff)",
     "--color-background-error-inverted": "light-dark(#af1320, #be4e49)",
     "--color-accent": "light-dark(#3b3a9e, #aaa6ff)",
@@ -279,17 +279,11 @@ export const portfolioTheme = {
   },
   localTokens: {
     "--astryx-theme-neutral-color-status-fill-accent": "light-dark(#0074e2, #6d9cfe)",
-    "--color-logo-tile": "light-dark(#ffffff, #ebebef)",
-    "--color-stain-nucleus": "light-dark(#4b3fa8, #8f86ff)",
-    "--color-stain-cytoplasm": "light-dark(#e9a7c4, #6d3a5c)",
-    "--color-stain-ground": "light-dark(#f7e9ef, #1a1320)"
+    "--color-logo-tile": "light-dark(#ffffff, #ebebef)"
   },
   __localTokenOwners: {
     "--astryx-theme-neutral-color-status-fill-accent": "neutral",
-    "--color-logo-tile": "portfolio",
-    "--color-stain-nucleus": "portfolio",
-    "--color-stain-cytoplasm": "portfolio",
-    "--color-stain-ground": "portfolio"
+    "--color-logo-tile": "portfolio"
   },
   __localTokenLineage: ["neutral","portfolio"],
   components: {
@@ -298,13 +292,15 @@ export const portfolioTheme = {
         "fontFamily": "var(--font-family-heading)",
         "fontSize": "var(--text-heading-1-size)",
         "fontWeight": "var(--text-heading-1-weight)",
-        "lineHeight": "var(--text-heading-1-leading)"
+        "lineHeight": "var(--text-heading-1-leading)",
+        "letterSpacing": "-0.01em"
       },
       "level:2": {
         "fontFamily": "var(--font-family-heading)",
         "fontSize": "var(--text-heading-2-size)",
         "fontWeight": "var(--text-heading-2-weight)",
         "lineHeight": "var(--text-heading-2-leading)",
+        "letterSpacing": "-0.005em",
         "scrollMarginTop": "calc(var(--spacing-10) * 3)"
       },
       "level:3": {
@@ -345,9 +341,6 @@ export const portfolioTheme = {
         "fontFamily": "var(--font-family-heading)",
         "fontSize": "var(--text-display-3-size)",
         "lineHeight": "var(--text-display-3-leading)"
-      },
-      "base": {
-        "letterSpacing": "-0.015em"
       }
     },
     "text": {
@@ -357,7 +350,7 @@ export const portfolioTheme = {
         "lineHeight": "var(--text-body-leading)"
       },
       "type:large": {
-        "fontFamily": "var(--font-family-body)",
+        "fontFamily": "var(--font-family-heading)",
         "fontSize": "var(--text-large-size)",
         "lineHeight": "var(--text-large-leading)"
       },
@@ -549,8 +542,7 @@ export const portfolioTheme = {
     },
     "app-shell-header": {
       "base": {
-        "backgroundColor": "color-mix(in oklab, var(--color-background-surface) 78%, transparent)",
-        "backdropFilter": "saturate(160%) blur(14px)",
+        "backgroundColor": "var(--color-background-body)",
         "paddingInline": "max(var(--spacing-4), calc((100% - 1200px) / 2 + var(--spacing-4)))"
       }
     }

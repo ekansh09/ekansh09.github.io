@@ -39,18 +39,22 @@ export const EXPERTISE = [
   'AI consulting',
 ] as const;
 
+// The masthead is set like the title block of a paper.
 export const HERO = {
-  eyebrow: PERSON.identity,
-  headline: 'Deep learning for cancer biology,',
-  headlineSecond: 'and applied AI that holds up in practice.',
-  summary:
-    'I am a PhD researcher at the Cancer Research UK Scotland Institute and the University of Glasgow, building methods that combine spatial transcriptomics and histopathology images. Alongside research, I help teams design and ship machine learning, computer vision and LLM systems.',
-  facts: [
-    {value: 'Nature 2026', label: 'Co-author, colorectal cancer study'},
-    {value: 'ESSB 2026', label: 'Poster prize'},
-    {value: 'PhD, Cancer Sciences', label: 'CRUK Scotland Institute'},
+  title: 'Deep learning methods that read tumour tissue together with its gene expression',
+  affiliations: [
+    {mark: '1', name: 'Cancer Research UK Scotland Institute, Glasgow'},
+    {mark: '2', name: 'University of Glasgow'},
   ],
+  abstract:
+    'I am a PhD researcher at the Cancer Research UK Scotland Institute and the University of Glasgow, building methods that combine spatial transcriptomics and histopathology images. Alongside research, I help teams design and ship machine learning, computer vision and LLM systems.',
 } as const;
+
+export const HIGHLIGHTS = [
+  'Co-author of a 2026 Nature study on colorectal cancer therapy resistance',
+  'Poster prize at ESSB 2026, the European Society for Spatial Biology conference',
+  'Winner of the AI-First Startup Hackathon, University of Glasgow, 2026',
+] as const;
 
 // Inline links inside prose are written as segments so the components can
 // render them with the Link component.
@@ -417,16 +421,7 @@ export const EXPERIENCE: TimelineEntry[] = [
   },
 ];
 
-// How a consulting engagement usually runs.
-export const PROCESS = [
-  {title: 'Frame', body: 'Pin down the question, the data you have and what success looks like.'},
-  {title: 'Prototype', body: 'A focused proof of concept on real data, in weeks rather than months.'},
-  {title: 'Evaluate', body: 'Honest metrics and failure analysis before anything reaches users.'},
-  {title: 'Ship', body: 'Hand over reproducible code, documentation and a path to production.'},
-] as const;
-
 export const QUICK_FACTS = [
-  {label: 'Based in', value: 'Glasgow, United Kingdom'},
   {label: 'Now', value: 'PhD, Cancer Sciences · CRUK Scotland Institute'},
   {label: 'Before', value: 'MS by Research (AI) · IIIT Hyderabad'},
   {label: 'Open to', value: 'Collaborations, consulting and speaking'},

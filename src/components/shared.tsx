@@ -2,6 +2,7 @@ import type {ReactNode} from 'react';
 import {HStack, VStack} from '@astryxdesign/core/Layout';
 import {Heading, Text} from '@astryxdesign/core/Text';
 import {Link} from '@astryxdesign/core/Link';
+import {Divider} from '@astryxdesign/core/Divider';
 import {PERSON, type Segment} from '../data/site';
 
 /** Prose with inline links, from the segment arrays in data/site.ts. */
@@ -12,7 +13,7 @@ export function Rich({segments}: {segments: Segment[]}) {
         typeof segment === 'string' ? (
           segment
         ) : (
-          <Link key={i} href={segment.href} isExternalLink hasUnderline>
+          <Link key={i} href={segment.href} type="inherit" isExternalLink hasUnderline>
             {segment.text}
           </Link>
         ),
@@ -40,36 +41,40 @@ export function Authors({authors}: {authors: string}) {
   );
 }
 
-/** Section opener: small accent eyebrow, serif heading, optional lead text. */
+/** Section heading, numbered like the sections of a paper, under a hairline. */
 export function SectionTitle({
   id,
-  eyebrow,
+  number,
   title,
   lead,
   action,
 }: {
   id: string;
-  eyebrow: string;
+  number: number;
   title: string;
   lead?: ReactNode;
   action?: ReactNode;
 }) {
   return (
-    <HStack gap={4} vAlign="end" hAlign="between" wrap="wrap">
-      <VStack gap={2} maxWidth={720}>
-        <Text type="label" color="accent" weight="semibold">
-          {eyebrow}
-        </Text>
-        <Heading level={2} type="display-3" id={id} textWrap="balance">
+    <VStack gap={5}>
+      <Divider />
+      <HStack gap={4} vAlign="end" hAlign="between" wrap="wrap">
+        <Heading level={2} type="display-3" id={id}>
+          <Text type="inherit" color="accent" hasTabularNumbers>
+            {number}
+          </Text>
+          {'\u2003'}
           {title}
         </Heading>
-        {lead && (
+        {action}
+      </HStack>
+      {lead && (
+        <VStack maxWidth={720}>
           <Text type="large" color="secondary" as="p" display="block" textWrap="pretty">
             {lead}
           </Text>
-        )}
-      </VStack>
-      {action}
-    </HStack>
+        </VStack>
+      )}
+    </VStack>
   );
 }
