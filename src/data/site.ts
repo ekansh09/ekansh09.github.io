@@ -39,9 +39,9 @@ export const EXPERTISE = [
   'AI consulting',
 ] as const;
 
-// The masthead is set like the title block of a paper.
+// The masthead is set like the title block of a paper: the identity is the
+// title, the name and affiliations sit under it.
 export const HERO = {
-  title: 'Deep learning methods that read tumour tissue together with its gene expression',
   affiliations: [
     {mark: '1', name: 'Cancer Research UK Scotland Institute, Glasgow'},
     {mark: '2', name: 'University of Glasgow'},
@@ -49,6 +49,36 @@ export const HERO = {
   abstract:
     'I am a PhD researcher at the Cancer Research UK Scotland Institute and the University of Glasgow, building methods that combine spatial transcriptomics and histopathology images. Alongside research, I help teams design and ship machine learning, computer vision and LLM systems.',
 } as const;
+
+// The label on the portrait cycles through these, carried over from the
+// previous site.
+export const ROLES = [
+  {article: 'an', text: 'AI engineer'},
+  {article: 'an', text: 'LLM engineer'},
+  {article: 'an', text: 'ML consultant'},
+  {article: 'a', text: 'cancer researcher'},
+  {article: 'a', text: 'freelancer'},
+] as const;
+
+// Most visitors arrive with one of three questions. The masthead points each
+// of them at the part of the page that answers it.
+export const ROUTES = [
+  {
+    who: 'Need an AI system built',
+    what: 'What I take on, and how a project starts',
+    href: '#consulting',
+  },
+  {
+    who: 'Working on cancer or spatial biology',
+    what: 'Research themes and papers, including Nature 2026',
+    href: '#research',
+  },
+  {
+    who: 'Hiring or recruiting',
+    what: 'Education, experience and the full résumé',
+    href: '#background',
+  },
+] as const;
 
 export const HIGHLIGHTS = [
   'Co-author of a 2026 Nature study on colorectal cancer therapy resistance',
@@ -62,7 +92,7 @@ export type Segment = string | {text: string; href: string};
 
 export const ABOUT: Segment[][] = [
   [
-    'I am pursuing a PhD in Cancer Sciences at the ',
+    'I am pursuing a PhD in Cancer Sciences (AI) at the ',
     {text: 'Cancer Research UK (CRUK) Scotland Institute', href: 'https://www.crukscotlandinstitute.ac.uk/'},
     ' and the ',
     {text: 'University of Glasgow', href: 'https://www.gla.ac.uk/'},
@@ -363,7 +393,7 @@ export type TimelineEntry = {
 export const EDUCATION: TimelineEntry[] = [
   {
     org: 'CRUK Scotland Institute & University of Glasgow',
-    role: 'PhD, Cancer Sciences',
+    role: 'PhD, Cancer Sciences (AI)',
     period: 'Nov 2024 – present',
     logo: {src: '/images/affiliations/cruk.webp', alt: 'CRUK Scotland Institute'},
   },
@@ -422,7 +452,7 @@ export const EXPERIENCE: TimelineEntry[] = [
 ];
 
 export const QUICK_FACTS = [
-  {label: 'Now', value: 'PhD, Cancer Sciences · CRUK Scotland Institute'},
+  {label: 'Now', value: 'PhD, Cancer Sciences (AI) · CRUK Scotland Institute'},
   {label: 'Before', value: 'MS by Research (AI) · IIIT Hyderabad'},
   {label: 'Open to', value: 'Collaborations, consulting and speaking'},
 ] as const;
