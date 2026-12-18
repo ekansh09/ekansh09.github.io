@@ -1,0 +1,443 @@
+// All site content lives here. Edit this file to update the portfolio;
+// the components only lay it out.
+
+export const PERSON = {
+  name: 'Ekansh Chauhan',
+  identity: 'AI Engineer & Cancer Researcher',
+  location: 'Glasgow, United Kingdom',
+  email: '3068652c@student.gla.ac.uk',
+  resume: '/assets/ekansh_resume.pdf',
+  portrait: {
+    src: '/images/profile/ekansh-960.webp',
+    srcSet: '/images/profile/ekansh-480.webp 480w, /images/profile/ekansh-960.webp 960w',
+    alt: 'Portrait of Ekansh Chauhan outdoors',
+  },
+} as const;
+
+export const LINKS = {
+  scholar: 'https://scholar.google.com/citations?user=sRA8oqIAAAAJ',
+  linkedin: 'https://www.linkedin.com/in/ekanshchauhan/',
+  github: 'https://github.com/ekansh09',
+} as const;
+
+export const SEO = {
+  title: 'Ekansh Chauhan | AI Engineer & Cancer Researcher',
+  description:
+    'AI engineer and cancer researcher at CRUK Scotland Institute and the University of Glasgow. Computational pathology, spatial transcriptomics, multimodal machine learning, LLMs and AI agents, and selected AI consulting.',
+  url: 'https://ekansh09.github.io/',
+  image: 'https://ekansh09.github.io/images/social/og-cover.jpg',
+} as const;
+
+export const EXPERTISE = [
+  'Computational pathology',
+  'Spatial transcriptomics',
+  'Multimodal machine learning',
+  'Deep learning',
+  'Computer vision',
+  'LLMs and AI agents',
+  'Applied AI engineering',
+  'AI consulting',
+] as const;
+
+export const HERO = {
+  eyebrow: PERSON.identity,
+  headline: 'Deep learning for cancer biology, and applied AI that holds up in practice.',
+  summary:
+    'I am a PhD researcher at the Cancer Research UK Scotland Institute and the University of Glasgow, building methods that combine spatial transcriptomics and histopathology images. Alongside research, I help teams design and ship machine learning, computer vision and LLM systems.',
+  facts: [
+    {value: 'Nature 2026', label: 'Co-author, colorectal cancer study'},
+    {value: 'ESSB 2026', label: 'Poster prize'},
+    {value: 'PhD, Cancer Sciences', label: 'CRUK Scotland Institute'},
+  ],
+} as const;
+
+// Inline links inside prose are written as segments so the components can
+// render them with the Link component.
+export type Segment = string | {text: string; href: string};
+
+export const ABOUT: Segment[][] = [
+  [
+    'I am pursuing a PhD in Cancer Sciences at the ',
+    {text: 'Cancer Research UK (CRUK) Scotland Institute', href: 'https://www.crukscotlandinstitute.ac.uk/'},
+    ' and the ',
+    {text: 'University of Glasgow', href: 'https://www.gla.ac.uk/'},
+    ', supervised by ',
+    {
+      text: 'Prof. Crispin Miller',
+      href: 'https://www.crukscotlandinstitute.ac.uk/cruk-si-research/cruk-si-research-groups/crispin-miller-computational-biology.html',
+    },
+    ' and ',
+    {text: 'Prof. Kevin Blyth', href: 'https://www.gla.ac.uk/schools/cancersciences/staff/kevinblyth/'},
+    '. My research studies cell interactions in the tumour microenvironment, developing deep learning methods that combine spatial transcriptomics with histopathology images. I am part of ',
+    {text: 'PREDICT-Meso', href: 'https://www.predictmeso.com/'},
+    ', a European consortium studying the early stages of mesothelioma.',
+  ],
+  [
+    'Before that, I completed a Master’s by Research at ',
+    {text: 'IIIT Hyderabad', href: 'https://www.iiit.ac.in/'},
+    ' in the Cancer Diagnostics (DIAG) lab with ',
+    {text: 'Prof. Vinod P.K.', href: 'https://scholar.google.co.in/citations?user=c_V3bGgAAAAJ&hl=en'},
+    ' and ',
+    {text: 'Prof. C.V. Jawahar', href: 'https://scholar.google.com/citations?user=U9dH-DoAAAAJ&hl=en'},
+    ', working on deep learning for tumour classification from histopathology images.',
+  ],
+  [
+    'Alongside research, I work with research groups, startups and product teams on selected consulting projects: machine learning and deep learning systems, LLM agents and chatbots, and computer vision, in healthcare, product, lifestyle, fintech and science.',
+  ],
+];
+
+export type Publication = {
+  title: string;
+  authors: string; // "Ekansh Chauhan" is emphasised when rendered
+  venue: string;
+  year: number;
+  image: {name: string; alt: string};
+  links: {label: string; href: string}[];
+};
+
+export const PUBLICATIONS: Publication[] = [
+  {
+    title: 'MAPK-driven epithelial cell plasticity drives colorectal cancer therapeutic resistance',
+    authors: 'Mark White, Megan L. Mills, Laura M. Millett, …, Ekansh Chauhan, et al.',
+    venue: 'Nature',
+    year: 2026,
+    image: {name: 'mapk', alt: 'Illustration of the large intestine highlighting colorectal cancer'},
+    links: [{label: 'Paper', href: 'https://www.nature.com/articles/s41586-025-09916-w'}],
+  },
+  {
+    title: 'Contrasting low- and high-resolution features for HER2 scoring using deep learning',
+    authors: 'Ekansh Chauhan, Anila Sharma, Amit Sharma, et al.',
+    venue: 'Journal of Pathology Informatics',
+    year: 2025,
+    image: {name: 'her2', alt: 'HER2-stained breast tissue slide with a patch grid and magnified view'},
+    links: [
+      {label: 'Paper', href: 'https://doi.org/10.1016/j.jpi.2025.100529'},
+      {label: 'PubMed', href: 'https://pubmed.ncbi.nlm.nih.gov/41446275/'},
+    ],
+  },
+  {
+    title:
+      'Multiple Instance Learning for Glioma Subtype, Grading and IHC biomarkers using H&E Stained WSIs: An Indian Cohort Study',
+    authors: 'Ekansh Chauhan, Amit Sharma, Megha S Uppin, C.V. Jawahar & P.K. Vinod',
+    venue: 'Nature Scientific Data',
+    year: 2024,
+    image: {name: 'ipd_brain', alt: 'Cross-section of a human brain with histopathology-style cellular detail'},
+    links: [
+      {label: 'Paper', href: 'https://doi.org/10.1038/s41597-024-04225-9'},
+      {label: 'Code', href: 'https://github.com/ekansh09/'},
+    ],
+  },
+  {
+    title: 'Lupus Nephritis Subtype Classification with only Slide Level Labels',
+    authors: 'Amit Sharma, Ekansh Chauhan, Megha S Uppin, Liza Rajasekhar, C.V. Jawahar & P.K. Vinod',
+    venue: 'MIDL',
+    year: 2024,
+    image: {name: 'lupus', alt: 'Anatomical cross-section illustration of a kidney'},
+    links: [
+      {label: 'Paper', href: 'https://openreview.net/forum?id=c1AfNZoSyQ'},
+      {label: 'Code', href: 'https://github.com/ekansh09/'},
+    ],
+  },
+  {
+    title: 'LRH-Net: A Multi-level Knowledge Distillation Approach for Low-Resource Heart Network',
+    authors: 'Ekansh Chauhan, Swathi Guptha, Likith Reddy & Bapi Raju',
+    venue: 'MICCAI Workshop (FAIR)',
+    year: 2022,
+    image: {name: 'lrhnet', alt: 'Cross-sectional illustration of a human heart'},
+    links: [
+      {label: 'Paper', href: 'https://link.springer.com/chapter/10.1007/978-3-031-18523-6_18'},
+      {label: 'Code', href: 'https://github.com/ekansh09/'},
+    ],
+  },
+];
+
+export const RESEARCH_THEMES = [
+  {
+    title: 'Spatial transcriptomics × histopathology',
+    body: 'Learning joint representations of gene expression and tissue morphology to map cell interactions in the tumour microenvironment, with a focus on mesothelioma.',
+  },
+  {
+    title: 'Computational pathology',
+    body: 'Weakly supervised and multiple-instance learning on whole-slide images for tumour subtyping, grading and biomarker scoring, including HER2, glioma and lupus nephritis.',
+  },
+  {
+    title: 'Efficient medical AI',
+    body: 'Knowledge distillation and compact models for clinical signals, so useful models can run where compute is scarce.',
+  },
+] as const;
+
+export type NewsItem = {date: string; label: string; kind: string; text: Segment[]};
+
+export const NEWS: NewsItem[] = [
+  {
+    date: '2026-10-01',
+    label: 'Oct 2026',
+    kind: 'Award',
+    text: [
+      'Won the poster prize at ',
+      {text: 'ESSB 2026', href: 'https://spatialbiologysociety.eu/conference-2026'},
+      ', the 3rd Annual Conference of the European Society for Spatial Biology.',
+    ],
+  },
+  {
+    date: '2026-06-12',
+    label: 'Jun 2026',
+    kind: 'Award',
+    text: [
+      'Won the ',
+      {text: 'AI-First Startup Hackathon', href: 'https://www.glasgowunisrc.org/events/15776/12167/'},
+      ', organised by the Startup Unicorn Club at the University of Glasgow.',
+    ],
+  },
+  {
+    date: '2026-05-18',
+    label: 'May 2026',
+    kind: 'Outreach',
+    text: ['Attended ', {text: 'Pint of Science', href: 'https://pintofscience.co.uk/'}, '.'],
+  },
+  {
+    date: '2026-04-23',
+    label: 'Apr 2026',
+    kind: 'Conference',
+    text: [
+      'Attended the ',
+      {
+        text: 'PREDICT-Meso International Conference',
+        href: 'https://www.predictmeso.com/predict-meso-international-conference/',
+      },
+      '.',
+    ],
+  },
+  {
+    date: '2025-11-24',
+    label: 'Nov 2025',
+    kind: 'Publication',
+    text: [
+      'Co-authored a ',
+      {text: 'Nature study', href: 'https://www.nature.com/articles/s41586-025-09916-w'},
+      ' on MAPK-driven plasticity and colorectal cancer therapy resistance.',
+    ],
+  },
+  {
+    date: '2025-11-14',
+    label: 'Nov 2025',
+    kind: 'Publication',
+    text: [
+      'Published our HER2 scoring study in the ',
+      {text: 'Journal of Pathology Informatics', href: 'https://doi.org/10.1016/j.jpi.2025.100529'},
+      '.',
+    ],
+  },
+];
+
+export const NEWS_ARCHIVE: {year: string; items: {when: string; text: Segment[]}[]}[] = [
+  {
+    year: '2025',
+    items: [
+      {when: 'July', text: ['Completed my first-year Annual Review at CRUK Scotland Institute.']},
+      {
+        when: 'June',
+        text: [
+          'Presented a poster at ',
+          {
+            text: 'AI × BIO',
+            href: 'https://coursesandconferences.wellcomeconnectingscience.org/event/ai-x-bio-20250623/',
+          },
+          ' at the Wellcome Genome Campus.',
+        ],
+      },
+      {
+        when: 'June',
+        text: [
+          'Presented a poster at ',
+          {text: 'IPSCC', href: 'https://www.ipscc2025.com/'},
+          ' at the CRUK Manchester Institute.',
+        ],
+      },
+      {
+        when: 'June',
+        text: [
+          'Built a multimodal breast-cancer subtype model at the ',
+          {text: 'CompBio Hackathon', href: 'https://glasgow-compbio.github.io/events/202506_Hackathon/'},
+          '.',
+        ],
+      },
+      {
+        when: 'May',
+        text: [
+          'Attended the ',
+          {text: 'Beatson International Cancer Conference', href: 'https://www.beatsonconference.org/'},
+          '.',
+        ],
+      },
+      {
+        when: 'March',
+        text: ['Joined ', {text: 'ML in Science', href: 'https://mlinscience.gitlab.io/'}, ' as an organiser.'],
+      },
+    ],
+  },
+  {
+    year: '2024',
+    items: [
+      {
+        when: 'December',
+        text: [
+          'Publication in ',
+          {text: 'Nature Scientific Data', href: 'https://doi.org/10.1038/s41597-024-04225-9'},
+          '.',
+        ],
+      },
+      {when: 'November', text: ['Joined CRUK Scotland Institute as a PhD student.']},
+      {when: 'September', text: ['Secured a funded PhD at CRUK Scotland Institute and the University of Glasgow.']},
+      {when: 'July', text: ['Paper accepted at MIDL 2024.']},
+      {
+        when: 'March',
+        text: [
+          'Presented a poster at the ',
+          {text: 'R&D Showcase', href: 'https://blogs.iiit.ac.in/monthly_news/rd-showcase-2024-2/'},
+          '.',
+        ],
+      },
+    ],
+  },
+  {
+    year: '2022–23',
+    items: [
+      {
+        when: 'Jan 2023',
+        text: [
+          'Presented a poster at the ',
+          {text: 'R&D Showcase', href: 'https://blogs.iiit.ac.in/monthly_news/rd-showcase/'},
+          '.',
+        ],
+      },
+      {when: 'Sep 2022', text: ['Paper accepted at FAIR, a MICCAI workshop.']},
+      {
+        when: 'Jan 2022',
+        text: ['Joined the Master’s by Research at IIIT Hyderabad, funded by DST, Government of India.'],
+      },
+    ],
+  },
+];
+
+export const CONSULTING = {
+  intro:
+    'I help research groups, startups and product teams turn technically difficult AI ideas into clear, testable systems, from first feasibility study to a model in production.',
+  services: [
+    {
+      title: 'AI strategy and prototyping',
+      body: 'Problem framing, feasibility studies, model selection and focused proofs of concept.',
+    },
+    {
+      title: 'LLM agents and chatbots',
+      body: 'Retrieval-augmented generation, agentic workflows, domain-specific assistants and fine-tuned foundation models.',
+    },
+    {
+      title: 'Computer vision and multimodal ML',
+      body: 'Classification, segmentation and multimodal learning, with evaluation built for the domain.',
+    },
+    {
+      title: 'Healthcare and scientific AI',
+      body: 'Computational pathology, biomedical imaging and omics, built with research-grade rigour.',
+    },
+    {
+      title: 'Research engineering',
+      body: 'Reproducible ML pipelines, scientific software, experiment design and technical collaboration.',
+    },
+  ],
+} as const;
+
+export type TimelineEntry = {
+  org: string;
+  role: string;
+  period: string;
+  detail?: string;
+  logo: {src: string; alt: string};
+};
+
+export const EDUCATION: TimelineEntry[] = [
+  {
+    org: 'CRUK Scotland Institute & University of Glasgow',
+    role: 'PhD, Cancer Sciences',
+    period: 'Nov 2024 – present',
+    logo: {src: '/images/affiliations/cruk.webp', alt: 'CRUK Scotland Institute'},
+  },
+  {
+    org: 'IIIT Hyderabad',
+    role: 'MS by Research, Computer Science (AI) · CGPA 9.17',
+    period: 'Jan 2022 – Dec 2024',
+    detail: 'Thesis: Deep Learning for Cancer Subtype Classification from Histopathology Images',
+    logo: {src: '/images/affiliations/iiit-logo.webp', alt: 'IIIT Hyderabad'},
+  },
+  {
+    org: 'Maharaja Agrasen Institute of Technology, Delhi',
+    role: 'BTech, Information Technology · CGPA 8.66',
+    period: 'Aug 2017 – Jun 2021',
+    logo: {src: '/images/affiliations/mait.webp', alt: 'MAIT Delhi'},
+  },
+];
+
+export const EXPERIENCE: TimelineEntry[] = [
+  {
+    org: 'iHub-Data, Hyderabad',
+    role: 'Research Fellow, Healthcare & AI',
+    period: 'May 2021 – May 2022',
+    logo: {src: '/images/affiliations/ihub_data.webp', alt: 'iHub-Data'},
+  },
+  {
+    org: 'Game Theory, Bangalore',
+    role: 'Intern, Computer Vision',
+    period: 'May 2021 – May 2022',
+    logo: {src: '/images/affiliations/game_theory.webp', alt: 'Game Theory'},
+  },
+  {
+    org: 'IIIT Hyderabad',
+    role: 'Teaching Assistant, NLP, Cognitive Science & AI',
+    period: '2022 – 2024',
+    logo: {src: '/images/affiliations/iiit-logo.webp', alt: 'IIIT Hyderabad'},
+  },
+  {
+    org: 'IIT (BHU), Varanasi',
+    role: 'Research Intern, IoT & ML',
+    period: 'Jun 2020 – Jul 2020',
+    logo: {src: '/images/affiliations/iit_bhu.webp', alt: 'IIT BHU'},
+  },
+  {
+    org: 'KGGS Surjannagar',
+    role: 'Visiting Senior Secondary Teacher, Mathematics & Chemistry',
+    period: '2019 – 2023',
+    logo: {src: '/images/affiliations/kggs.webp', alt: 'KGGS'},
+  },
+  {
+    org: 'UI-Educon, Delhi',
+    role: 'Affiliated Member, Ideation & Strategy',
+    period: 'Feb 2019 – Jul 2023',
+    logo: {src: '/images/affiliations/ui_educon.webp', alt: 'UI-Educon'},
+  },
+];
+
+export const CONTACT_TOPICS = [
+  'Research collaboration',
+  'LLM agents and chatbots',
+  'Deep learning model development',
+  'AI strategy and prototyping',
+  'Computer vision and multimodal ML',
+  'Cancer AI and computational pathology',
+  'Healthcare and scientific AI',
+  'Research engineering',
+  'Speaking or teaching',
+  'Just a conversation',
+  'Other',
+] as const;
+
+// Web3Forms public access key (designed to be public; it only allows
+// submissions to the owner's inbox). Carried over from the previous site.
+export const WEB3FORMS_KEY = '49cf9cbe-505b-4d50-93ee-504200751b08';
+
+export const NAV = [
+  {id: 'about', label: 'About'},
+  {id: 'research', label: 'Research'},
+  {id: 'news', label: 'News'},
+  {id: 'consulting', label: 'Consulting'},
+  {id: 'background', label: 'Background'},
+] as const;
