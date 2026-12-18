@@ -4,6 +4,8 @@ import {Heading, Text} from '@astryxdesign/core/Text';
 import {Link} from '@astryxdesign/core/Link';
 import {AspectRatio} from '@astryxdesign/core/AspectRatio';
 import {Collapsible} from '@astryxdesign/core/Collapsible';
+import {useMediaQuery} from '@astryxdesign/core/hooks';
+import {useEffect, useRef} from 'react';
 import {
   LINKS,
   NEWS,
@@ -13,6 +15,7 @@ import {
   type Publication,
 } from '../data/site';
 import {Authors, Rich, SectionTitle} from './shared';
+import {prefersReducedMotion, useFollowedItem} from './scroll';
 
 // Structural widths: the reference number, the small publication picture and
 // the date column of the news list.
@@ -22,13 +25,22 @@ const THUMB_WIDTH = 'clamp(48px, 12vw, 72px)';
 const DATE_WIDTH = 104;
 const NEWS_TEXT_WIDTH = 'min(100%, 720px)';
 
-function Reference({pub, index}: {pub: Publication; index: number}) {
+// Responsive contract for Selected publications (wired in layouts/Base.astro):
+//   >=1024  list | pinned plate. The plate follows the paper being read and
+//           the small thumbnails hide.
+//   <1024   list only, each paper with its own thumbnail.
+const PLATE_QUERY = '(min-width: 1024px)';
+const PLATE_WIDTH = 'clamp(300px, 30vw, 400px)';
+const LIST_ID = 'publication-list';
+const PLATE_IMAGE_ID = 'plate-image';
+
+function Reference({pub, index, isActive}: {pub: Publication; index: number; isActive: boolean}) {
   const base = `/images/projects/${pub.image.name}`;
   return (
     <HStack as="li" gap={4} vAlign="start">
       <StackItem>
         <VStack width={REF_NUMBER_WIDTH} paddingBlockStart={0.5}>
-          <Text color="secondary" hasTabularNumbers>
+          <Text color={isActive ? 'accent' : 'secondary'} weight={isActive ? 'semibold' : 'normal'} hasTabularNumbers>
             [{index + 1}]
           </Text>
         </VStack>
@@ -56,7 +68,7 @@ function Reference({pub, index}: {pub: Publication; index: number}) {
         </VStack>
       </StackItem>
       <StackItem>
-        <VStack width={THUMB_WIDTH}>
+        <VStack width={THUMB_WIDTH} id={`pub-thumb-${index + 1}`}>
           <AspectRatio ratio={1} fit="cover">
             <img
               src={`${base}-320.webp`}
@@ -73,7 +85,70 @@ function Reference({pub, index}: {pub: Publication; index: number}) {
   );
 }
 
+/**
+ * The large figure beside the publication list on wide screens: it shows the
+ * organ each paper studies, changing as the reader moves down the list, like
+ * the plates of an anatomy atlas.
+ */
+function Plate({index}: {index: number}) {
+  const pub = PUBLICATIONS[index];
+  const isFirst = useRef(true);
+
+  // Fetch every plate once, so a change never shows an empty frame.
+  useEffect(() => {
+    PUBLICATIONS.forEach(item => {
+      const image = new Image();
+      image.src = `/images/projects/${item.image.name}-640.webp`;
+    });
+  }, []);
+
+  useEffect(() => {
+    if (isFirst.current) {
+      isFirst.current = false;
+      return;
+    }
+    if (prefersReducedMotion()) return;
+    document.getElementById(PLATE_IMAGE_ID)?.animate(
+      [
+        {opacity: 0, transform: 'translateY(16px) scale(0.96)'},
+        {opacity: 1, transform: 'none'},
+      ],
+      {duration: 480, easing: 'cubic-bezier(0.2, 0, 0, 1)'},
+    );
+  }, [index]);
+
+  return (
+    <VStack as="figure" id="research-plate" gap={3} width={PLATE_WIDTH}>
+      <AspectRatio ratio={1} fit="contain">
+        <img
+          id={PLATE_IMAGE_ID}
+          src={`/images/projects/${pub.image.name}-640.webp`}
+          alt={pub.image.alt}
+          width={640}
+          height={640}
+          loading="lazy"
+          decoding="async"
+        />
+      </AspectRatio>
+      <figcaption>
+        <Text type="supporting" color="secondary" aria-live="polite">
+          <Text type="inherit" color="primary" weight="semibold">
+            Fig. 2
+          </Text>
+          {'\u2002'}
+          {pub.image.subject}, studied in{' '}
+          <Text type="inherit" color="accent" weight="semibold" hasTabularNumbers>
+            [{index + 1}]
+          </Text>
+        </Text>
+      </figcaption>
+    </VStack>
+  );
+}
+
 export function Research() {
+  const isWide = useMediaQuery(PLATE_QUERY);
+  const followed = useFollowedItem(LIST_ID, isWide);
   return (
     <VStack gap={10}>
       <SectionTitle
@@ -107,11 +182,16 @@ export function Research() {
             Full list on Google Scholar
           </Link>
         </HStack>
-        <VStack as="ol" gap={8} maxWidth={920} aria-label="Selected publications">
-          {PUBLICATIONS.map((pub, i) => (
-            <Reference key={pub.title} pub={pub} index={i} />
-          ))}
-        </VStack>
+        <HStack gap={10} vAlign="start">
+          <StackItem size="fill">
+            <VStack as="ol" id={LIST_ID} gap={8} maxWidth={760} paddingBlockEnd={10} aria-label="Selected publications">
+              {PUBLICATIONS.map((pub, i) => (
+                <Reference key={pub.title} pub={pub} index={i} isActive={isWide && i === followed} />
+              ))}
+            </VStack>
+          </StackItem>
+          <Plate index={followed} />
+        </HStack>
       </VStack>
     </VStack>
   );

@@ -1,8 +1,8 @@
 import {defineTheme} from '@astryxdesign/core/theme';
 import {neutralTheme} from '@astryxdesign/theme-neutral';
 
-// Set like a printed research paper: warm paper and black ink, with
-// haematoxylin violet (the nuclear stain in H&E) as the one accent.
+// Set like a journal's web page: plain white, black text, grey hairlines and
+// one ink-blue accent. No tinted paper, no violet.
 // Newsreader carries headings and long reading text; Figtree carries the
 // interface, meta and captions. Fonts are self-hosted via portfolio.fonts.css.
 export const portfolioTheme = defineTheme({
@@ -19,16 +19,16 @@ export const portfolioTheme = defineTheme({
     },
   },
   tokens: {
-    '--color-accent': ['#3b3a9e', '#aaa6ff'],
-    '--color-on-accent': ['#ffffff', '#16153d'],
-    '--color-text-accent': ['#3b3a9e', '#bdb9ff'],
-    '--color-icon-accent': ['#3b3a9e', '#bdb9ff'],
+    '--color-accent': ['#1f4b99', '#8db4ff'],
+    '--color-on-accent': ['#ffffff', '#0b1a36'],
+    '--color-text-accent': ['#1f4b99', '#9dbfff'],
+    '--color-icon-accent': ['#1f4b99', '#9dbfff'],
 
-    '--color-background-body': ['#f5f3ee', '#121214'],
-    '--color-background-surface': ['#f5f3ee', '#121214'],
-    '--color-background-card': ['#fbfaf7', '#18181b'],
-    '--color-background-popover': ['#fbfaf7', '#1c1c20'],
-    '--color-background-muted': ['#eeebe3', '#1a1a1e'],
+    '--color-background-body': ['#ffffff', '#0e0e10'],
+    '--color-background-surface': ['#ffffff', '#0e0e10'],
+    '--color-background-card': ['#ffffff', '#161618'],
+    '--color-background-popover': ['#ffffff', '#1b1b1e'],
+    '--color-background-muted': ['#f4f4f5', '#19191c'],
 
     // Display sizes scale with the viewport, from phone to wide desktop.
     '--text-display-1-size': 'clamp(2.5rem, 1.6rem + 3.6vw, 4.5rem)',
@@ -65,7 +65,19 @@ export const portfolioTheme = defineTheme({
     text: {
       'type:large': {fontFamily: 'var(--font-family-heading)'},
     },
-    // A plain paper bar whose items line up with the 1200px content column.
+    // The only card is the role label on the portrait: an inverted tag, dark
+    // on the light page and light on the dark one.
+    card: {
+      base: {
+        backgroundColor: 'var(--color-text-primary)',
+        color: 'var(--color-background-body)',
+        borderColor: 'transparent',
+        // The tag resizes between roles; keep each role on one line meanwhile.
+        overflow: 'hidden',
+        whiteSpace: 'nowrap',
+      },
+    },
+    // A plain bar whose items line up with the 1200px content column.
     'app-shell-header': {
       base: {
         backgroundColor: 'var(--color-background-body)',

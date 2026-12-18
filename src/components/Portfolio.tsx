@@ -16,7 +16,7 @@ import {Divider} from '@astryxdesign/core/Divider';
 import {ComputerDesktopIcon, MoonIcon, SunIcon} from '@heroicons/react/24/outline';
 import {themes, defaultThemeSlug} from '../astryx-themes';
 import {NAV, PERSON} from '../data/site';
-import {About, Hero} from './Intro';
+import {About, HEADER_IDENTITY_ID, Hero} from './Intro';
 import {News, Research} from './Research';
 import {Background, Consulting, SiteFooter} from './Practice';
 import {ContactDialog} from './ContactDialog';
@@ -87,9 +87,14 @@ export default function Portfolio() {
   };
 
   const brand = (
-    <Link href="/" color="primary" weight="medium" type="large">
-      {PERSON.name}
-    </Link>
+    <VStack gap={0} id="header-brand">
+      <Link href="/" color="primary" weight="medium" type="large">
+        {PERSON.name}
+      </Link>
+      <Text id={HEADER_IDENTITY_ID} type="supporting" color="secondary" aria-hidden>
+        {PERSON.identity}
+      </Text>
+    </VStack>
   );
 
   const topNav = (
@@ -155,7 +160,7 @@ export default function Portfolio() {
           height="auto"
           contentWidth={1200}
           content={
-            <LayoutContent padding={6}>
+            <LayoutContent padding={6} isScrollable={false}>
               <VStack gap={10} paddingBlockEnd={8}>
                 <Hero onContact={openContact} />
                 <About onContact={openContact} />

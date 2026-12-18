@@ -7,7 +7,7 @@ import {AspectRatio} from '@astryxdesign/core/AspectRatio';
 import {Card} from '@astryxdesign/core/Card';
 import {Overlay} from '@astryxdesign/core/Overlay';
 import {VisuallyHidden} from '@astryxdesign/core/VisuallyHidden';
-import {useEffect, useRef, useState} from 'react';
+import {useEffect, useRef, useState, type ReactNode} from 'react';
 import {
   ABOUT,
   EXPERTISE,
@@ -20,6 +20,12 @@ import {
   ROUTES,
 } from '../data/site';
 import {Rich, SectionTitle} from './shared';
+import {prefersReducedMotion, useHeadlineHandover, useInk} from './scroll';
+
+// The masthead headline, and its copy in the header that takes over from it.
+export const HEADLINE_ID = 'masthead-title';
+export const HEADER_IDENTITY_ID = 'header-identity';
+const ABOUT_BODY_ID = 'about-body';
 
 type OpenContact = (topic?: string) => void;
 
@@ -29,7 +35,7 @@ type OpenContact = (topic?: string) => void;
 const MASTHEAD_TEXT = 620;
 const FIGURE_WIDTH = 'clamp(240px, 26vw, 360px)';
 const ASIDE_WIDTH = 'clamp(260px, 26vw, 340px)';
-// The audience label in "Where to start"; links wrap under it on phones.
+// The audience label in the visitor routes; links wrap under it on phones.
 const ROUTE_LABEL_WIDTH = '16.5rem';
 
 const PROFILES = [
@@ -49,7 +55,11 @@ function RunIn({children}: {children: string}) {
 }
 
 const ROLE_ID = 'portrait-role';
-const ROLE_HOLD_MS = 2600;
+// Each role holds long enough to read, then leaves before the next arrives.
+const ROLE_HOLD_MS = 2000;
+const ROLE_OUT_MS = 200;
+const ROLE_IN_MS = 360;
+const ROLE_EASE = 'cubic-bezier(0.2, 0, 0, 1)';
 // After this many passes the label rests on the first role, so it does not
 // move beside the reader for the whole visit.
 const ROLE_PASSES = 3;
@@ -64,25 +74,49 @@ function useRole() {
   const [index, setIndex] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
   const steps = useRef(0);
+  // The tag's width before a change, so it can ease to the new role's width.
+  const previousWidth = useRef(0);
 
   useEffect(() => {
-    if (isPaused || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if (isPaused || prefersReducedMotion()) return;
     if (steps.current >= ROLES.length * ROLE_PASSES) return;
+    let isCancelled = false;
     const timer = window.setTimeout(() => {
-      steps.current += 1;
-      setIndex(current => (current + 1) % ROLES.length);
+      const label = document.getElementById(ROLE_ID);
+      previousWidth.current = label?.parentElement?.getBoundingClientRect().width ?? 0;
+      const leave = label?.animate(
+        [{opacity: 1, transform: 'none'}, {opacity: 0, transform: 'translateY(-0.3em)'}],
+        {duration: ROLE_OUT_MS, easing: 'ease-in', fill: 'forwards'},
+      );
+      const next = () => {
+        if (isCancelled) return;
+        steps.current += 1;
+        setIndex(current => (current + 1) % ROLES.length);
+      };
+      if (leave) leave.finished.then(next, next);
+      else next();
     }, ROLE_HOLD_MS);
-    return () => window.clearTimeout(timer);
+    return () => {
+      isCancelled = true;
+      window.clearTimeout(timer);
+    };
   }, [index, isPaused]);
 
   useEffect(() => {
     if (steps.current === 0) return;
-    document.getElementById(ROLE_ID)?.animate(
-      [
-        {opacity: 0, transform: 'translateY(0.25em)'},
-        {opacity: 1, transform: 'none'},
-      ],
-      {duration: 320, easing: 'cubic-bezier(0.2, 0, 0, 1)'},
+    const label = document.getElementById(ROLE_ID);
+    const tag = label?.parentElement;
+    label?.getAnimations().forEach(animation => animation.cancel());
+    const width = tag?.getBoundingClientRect().width ?? 0;
+    if (tag && previousWidth.current && width) {
+      tag.animate([{width: `${previousWidth.current}px`}, {width: `${width}px`}], {
+        duration: ROLE_IN_MS,
+        easing: ROLE_EASE,
+      });
+    }
+    label?.animate(
+      [{opacity: 0, transform: 'translateY(0.35em)'}, {opacity: 1, transform: 'none'}],
+      {duration: ROLE_IN_MS, easing: ROLE_EASE},
     );
   }, [index]);
 
@@ -100,12 +134,9 @@ function Portrait() {
         onMouseEnter={() => setIsPaused(true)}
         onMouseLeave={() => setIsPaused(false)}
         content={
-          <Card padding={2} elevation="low" aria-hidden>
-            <Text id={ROLE_ID} type="large" color="secondary" display="block">
-              {role.article}{' '}
-              <Text type="inherit" color="accent">
-                {role.text}
-              </Text>
+          <Card padding={2} aria-hidden>
+            <Text id={ROLE_ID} type="large" color="inherit" display="block">
+              {role.article} {role.text}
             </Text>
           </Card>
         }>
@@ -140,12 +171,13 @@ function Portrait() {
 
 /** The page opens like the title block of a paper. */
 export function Hero({onContact}: {onContact: OpenContact}) {
+  useHeadlineHandover(HEADLINE_ID, HEADER_IDENTITY_ID);
   return (
     <VStack gap={8} paddingBlockStart={10} paddingBlockEnd={8}>
       <HStack gap={10} vAlign="start" wrap="wrap">
         <StackItem size="fill">
           <VStack gap={6} maxWidth={MASTHEAD_TEXT}>
-            <Heading level={1} type="display-1" textWrap="balance">
+            <Heading level={1} type="display-1" textWrap="balance" id={HEADLINE_ID}>
               {PERSON.identity}
             </Heading>
 
@@ -169,7 +201,6 @@ export function Hero({onContact}: {onContact: OpenContact}) {
             </Text>
 
             <VStack as="nav" gap={3} aria-label="Where to start">
-              <Text weight="semibold">Where to start</Text>
               <VStack as="ul" gap={3}>
                 {ROUTES.map(route => (
                   <HStack as="li" key={route.href} gap={1} vAlign="start" wrap="wrap">
@@ -221,18 +252,52 @@ export function Hero({onContact}: {onContact: OpenContact}) {
   );
 }
 
+/**
+ * A paragraph whose words are separate pieces, so the ink-in effect can darken
+ * them one by one. Links stay whole.
+ */
+function InkParagraph({segments}: {segments: (typeof ABOUT)[number]}) {
+  const pieces: ReactNode[] = [];
+  segments.forEach((segment, i) => {
+    if (typeof segment === 'string') {
+      segment.split(/(\s+)/).forEach((word, j) => {
+        if (!word) return;
+        pieces.push(
+          /^\s+$/.test(word) ? (
+            word
+          ) : (
+            <Text key={`${i}-${j}`} type="inherit" color="inherit">
+              {word}
+            </Text>
+          ),
+        );
+      });
+    } else {
+      pieces.push(
+        <Text key={i} type="inherit" color="inherit">
+          <Rich segments={[segment]} />
+        </Text>,
+      );
+    }
+  });
+  return (
+    <Text type="large" as="p" display="block" textWrap="pretty">
+      {pieces}
+    </Text>
+  );
+}
+
 export function About({onContact}: {onContact: OpenContact}) {
+  useInk(ABOUT_BODY_ID);
   return (
     <VStack gap={8}>
       <SectionTitle id="about" number={1} title="About" />
 
       <HStack gap={10} vAlign="start" wrap="wrap">
         <StackItem size="fill">
-          <VStack gap={5} maxWidth={MASTHEAD_TEXT}>
+          <VStack gap={5} maxWidth={MASTHEAD_TEXT} id={ABOUT_BODY_ID}>
             {ABOUT.map((paragraph, i) => (
-              <Text key={i} type="large" as="p" display="block" textWrap="pretty">
-                <Rich segments={paragraph} />
-              </Text>
+              <InkParagraph key={i} segments={paragraph} />
             ))}
           </VStack>
         </StackItem>

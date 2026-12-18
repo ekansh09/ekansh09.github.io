@@ -126,7 +126,7 @@ export type Publication = {
   authors: string; // "Ekansh Chauhan" is emphasised when rendered
   venue: string;
   year: number;
-  image: {name: string; alt: string};
+  image: {name: string; alt: string; subject: string};
   links: {label: string; href: string}[];
 };
 
@@ -136,7 +136,7 @@ export const PUBLICATIONS: Publication[] = [
     authors: 'Mark White, Megan L. Mills, Laura M. Millett, …, Ekansh Chauhan, et al.',
     venue: 'Nature',
     year: 2026,
-    image: {name: 'mapk', alt: 'Illustration of the large intestine highlighting colorectal cancer'},
+    image: {name: 'mapk', subject: 'The large intestine', alt: 'Illustration of the large intestine highlighting colorectal cancer'},
     links: [{label: 'Paper', href: 'https://www.nature.com/articles/s41586-025-09916-w'}],
   },
   {
@@ -144,7 +144,7 @@ export const PUBLICATIONS: Publication[] = [
     authors: 'Ekansh Chauhan, Anila Sharma, Amit Sharma, et al.',
     venue: 'Journal of Pathology Informatics',
     year: 2025,
-    image: {name: 'her2', alt: 'HER2-stained breast tissue slide with a patch grid and magnified view'},
+    image: {name: 'her2', subject: 'Breast tissue, HER2 stained', alt: 'HER2-stained breast tissue slide with a patch grid and magnified view'},
     links: [
       {label: 'Paper', href: 'https://doi.org/10.1016/j.jpi.2025.100529'},
       {label: 'PubMed', href: 'https://pubmed.ncbi.nlm.nih.gov/41446275/'},
@@ -156,7 +156,7 @@ export const PUBLICATIONS: Publication[] = [
     authors: 'Ekansh Chauhan, Amit Sharma, Megha S Uppin, C.V. Jawahar & P.K. Vinod',
     venue: 'Nature Scientific Data',
     year: 2024,
-    image: {name: 'ipd_brain', alt: 'Cross-section of a human brain with histopathology-style cellular detail'},
+    image: {name: 'ipd_brain', subject: 'The brain', alt: 'Cross-section of a human brain with histopathology-style cellular detail'},
     links: [
       {label: 'Paper', href: 'https://doi.org/10.1038/s41597-024-04225-9'},
       {label: 'Code', href: 'https://github.com/ekansh09/'},
@@ -167,7 +167,7 @@ export const PUBLICATIONS: Publication[] = [
     authors: 'Amit Sharma, Ekansh Chauhan, Megha S Uppin, Liza Rajasekhar, C.V. Jawahar & P.K. Vinod',
     venue: 'MIDL',
     year: 2024,
-    image: {name: 'lupus', alt: 'Anatomical cross-section illustration of a kidney'},
+    image: {name: 'lupus', subject: 'The kidney', alt: 'Anatomical cross-section illustration of a kidney'},
     links: [
       {label: 'Paper', href: 'https://openreview.net/forum?id=c1AfNZoSyQ'},
       {label: 'Code', href: 'https://github.com/ekansh09/'},
@@ -178,7 +178,7 @@ export const PUBLICATIONS: Publication[] = [
     authors: 'Ekansh Chauhan, Swathi Guptha, Likith Reddy & Bapi Raju',
     venue: 'MICCAI Workshop (FAIR)',
     year: 2022,
-    image: {name: 'lrhnet', alt: 'Cross-sectional illustration of a human heart'},
+    image: {name: 'lrhnet', subject: 'The heart', alt: 'Cross-sectional illustration of a human heart'},
     links: [
       {label: 'Paper', href: 'https://link.springer.com/chapter/10.1007/978-3-031-18523-6_18'},
       {label: 'Code', href: 'https://github.com/ekansh09/'},

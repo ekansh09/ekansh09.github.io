@@ -47,8 +47,8 @@ const personLd = {
     <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/manifest.webmanifest" />
-    <meta name="theme-color" content="#f5f3ee" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#121214" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0e0e10" media="(prefers-color-scheme: dark)" />
 
     <meta property="og:type" content="profile" />
     <meta property="og:url" content={canonical} />
@@ -72,6 +72,22 @@ const personLd = {
     <style is:global>
       @media (prefers-reduced-motion: no-preference) {
         html { scroll-behavior: smooth; }
+      }
+      /* The header's copy of the headline appears only once the masthead
+         headline has scrolled away (components/scroll.ts), and only where the
+         header has room for a second line. */
+      #header-brand { position: relative; }
+      #header-identity { opacity: 0; position: absolute; top: 100%; left: 0; white-space: nowrap; }
+      @media (max-width: 899px) {
+        #header-identity { display: none; }
+      }
+      /* Selected publications (components/Research.tsx): from 1024px the list
+         sits beside a pinned plate that follows the paper being read, and the
+         small thumbnails hide; below that, only the list with thumbnails. */
+      #research-plate { display: none; }
+      @media (min-width: 1024px) {
+        #research-plate { display: flex; position: sticky; top: 112px; }
+        [id^="pub-thumb-"] { display: none; }
       }
     </style>
 
