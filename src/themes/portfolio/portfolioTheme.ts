@@ -88,5 +88,10 @@ export const portfolioTheme = defineTheme({
   localTokens: {
     // Logos are drawn for white, so their tile stays light in dark mode too.
     '--color-logo-tile': ['#ffffff', '#ebebef'],
+    // The role tag on the portrait is inverted (black on the light page, white
+    // on the dark one), so its two parts take inverted colours: "an" in a
+    // quiet grey, the role in the accent blue that reads on the tag.
+    '--color-role-article': ['#b4b4bc', '#5a5a63'],
+    '--color-role-name': ['#9dbfff', '#1f4b99'],
   },
 });

@@ -33,7 +33,7 @@ type OpenContact = (topic?: string) => void;
 // The figure keeps a figure's proportions and drops below the text on narrow
 // screens, where it never grows past a comfortable size.
 const MASTHEAD_TEXT = 620;
-const FIGURE_WIDTH = 'clamp(240px, 26vw, 360px)';
+const FIGURE_WIDTH = 'clamp(220px, 22vw, 300px)';
 const ASIDE_WIDTH = 'clamp(260px, 26vw, 340px)';
 // The audience label in the visitor routes; links wrap under it on phones.
 const ROUTE_LABEL_WIDTH = '16.5rem';
@@ -136,7 +136,12 @@ function Portrait() {
         content={
           <Card padding={2} aria-hidden>
             <Text id={ROLE_ID} type="large" color="inherit" display="block">
-              {role.article} {role.text}
+              <Text type="inherit" color="inherit">
+                {role.article}
+              </Text>{' '}
+              <Text type="inherit" color="inherit">
+                {role.text}
+              </Text>
             </Text>
           </Card>
         }>
@@ -144,7 +149,7 @@ function Portrait() {
           <img
             src={PERSON.portrait.src}
             srcSet={PERSON.portrait.srcSet}
-            sizes="(max-width: 760px) 240px, 360px"
+            sizes="(max-width: 760px) 220px, 300px"
             alt={PERSON.portrait.alt}
             width={960}
             height={1200}
