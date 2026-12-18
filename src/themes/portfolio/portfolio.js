@@ -281,13 +281,15 @@ export const portfolioTheme = {
     "--astryx-theme-neutral-color-status-fill-accent": "light-dark(#0074e2, #6d9cfe)",
     "--color-logo-tile": "light-dark(#ffffff, #ebebef)",
     "--color-role-article": "light-dark(#b4b4bc, #5a5a63)",
-    "--color-role-name": "light-dark(#9dbfff, #1f4b99)"
+    "--color-role-name": "light-dark(#9dbfff, #1f4b99)",
+    "--color-snake-food": "light-dark(#c2306b, #f283b0)"
   },
   __localTokenOwners: {
     "--astryx-theme-neutral-color-status-fill-accent": "neutral",
     "--color-logo-tile": "portfolio",
     "--color-role-article": "portfolio",
-    "--color-role-name": "portfolio"
+    "--color-role-name": "portfolio",
+    "--color-snake-food": "portfolio"
   },
   __localTokenLineage: ["neutral","portfolio"],
   components: {

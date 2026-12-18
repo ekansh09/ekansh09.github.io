@@ -367,6 +367,7 @@
     --color-logo-tile: light-dark(#ffffff, #ebebef);
     --color-role-article: light-dark(#b4b4bc, #5a5a63);
     --color-role-name: light-dark(#9dbfff, #1f4b99);
+    --color-snake-food: light-dark(#c2306b, #f283b0);
   }
 
   :scope {
@@ -970,6 +971,7 @@
     --color-logo-tile: light-dark(#ffffff, #ebebef);
     --color-role-article: light-dark(#b4b4bc, #5a5a63);
     --color-role-name: light-dark(#9dbfff, #1f4b99);
+    --color-snake-food: light-dark(#c2306b, #f283b0);
   }
 
   [data-astryx-media="dark"] {

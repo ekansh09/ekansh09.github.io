@@ -1,0 +1,49 @@
+---
+import Base from '../layouts/Base.astro';
+import SnakeGame from '../components/SnakeGame';
+---
+
+<Base title="Snake | Ekansh Chauhan" description="A small game of snake, for a break from reading." noindex>
+  <SnakeGame client:load />
+</Base>
+
+<!-- The board is a square (AspectRatio) holding the canvas, with the message
+     laid over it; the canvas takes swipes, so the page must not scroll under
+     a finger there. Text in the message is centred under its heading. -->
+<style is:global>
+  /* Beside the board where there is room, under it where there is not.
+     The score moves above the board when the controls go under it. */
+  /* The board is as wide as the column allows, but never so tall that what
+     goes with it (the score and arrow pad on narrow screens, the page heading
+     on wide ones) falls off the screen. */
+  #snake-column { width: min(100%, max(18rem, calc(100svh - 30rem))); }
+  #snake-score-side { display: none; }
+  @media (min-width: 960px) {
+    #snake-column { width: min(100%, max(18rem, calc(100svh - 17rem))); }
+    #snake-score-side { display: flex; }
+    #snake-score-top { display: none; }
+    #snake-play { flex-direction: row; align-items: flex-start; }
+    #snake-side { flex: 1; padding-top: var(--spacing-2); }
+  }
+  /* The arrow pad is for touch screens; the key list for keyboards. */
+  #snake-pad { display: none; }
+  @media (pointer: coarse) {
+    #snake-pad { display: flex; }
+    #snake-keys { display: none; }
+  }
+  #snake-board { position: relative; }
+  #snake-board canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    touch-action: none;
+    cursor: pointer;
+  }
+  #snake-message {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    text-align: center;
+  }
+</style>

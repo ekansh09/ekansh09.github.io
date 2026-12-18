@@ -157,7 +157,7 @@ export function SiteFooter({onContact}: {onContact: OpenContact}) {
               {item.label}
             </Link>
           ))}
-          <Link href="/pages/snake.html" type="supporting" color="secondary">
+          <Link href="/snake/" type="supporting" color="secondary">
             Snake
           </Link>
           <Link href="#top" type="supporting" color="secondary">
