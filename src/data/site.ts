@@ -47,12 +47,9 @@ export const HERO = {
     {mark: '1', name: 'Cancer Research UK Scotland Institute, Glasgow'},
     {mark: '2', name: 'University of Glasgow'},
   ],
-  abstract: [
-    'I am an AI engineer and a PhD researcher at the Cancer Research UK Scotland Institute and the University of Glasgow. I work on LLM agents and foundation models, and my PhD develops deep learning methods that read tumour tissue images together with spatial gene expression. I am also part of ',
-    {text: 'PREDICT-Meso', href: 'https://www.predictmeso.com/'},
-    ', a European consortium studying the early stages of mesothelioma. Alongside research, I am glad to help teams design and ship machine learning, computer vision and LLM systems.',
-  ] as Segment[],
-};
+  abstract:
+    'I am an AI engineer and a PhD researcher at the Cancer Research UK Scotland Institute and the University of Glasgow. I work on LLM agents and foundation models, and my PhD develops deep learning methods that read tumour tissue images together with spatial gene expression. Alongside research, I am glad to help teams design and ship machine learning, computer vision and LLM systems.',
+} as const;
 
 // The label on the portrait cycles through these, carried over from the
 // previous site.
