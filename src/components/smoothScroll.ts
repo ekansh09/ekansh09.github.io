@@ -31,6 +31,19 @@ function getLenis() {
   return lenis;
 }
 
+/**
+ * Glides the page to a scroll position, then calls `onDone`. Instant for
+ * anyone who prefers reduced motion (Lenis handles that itself).
+ */
+export function scrollPageTo(top: number, onDone?: () => void) {
+  if (lenis) {
+    lenis.scrollTo(top, {duration: 0.8, onComplete: () => onDone?.()});
+    return;
+  }
+  window.scrollTo({top});
+  onDone?.();
+}
+
 export function useSmoothScroll() {
   useEffect(() => {
     const instance = getLenis();

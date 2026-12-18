@@ -1,4 +1,5 @@
-import {useEffect, useState} from 'react';
+import {useCallback, useEffect, useRef, useState} from 'react';
+import {scrollPageTo} from './smoothScroll';
 
 // Three scroll moments, one per part of the page, each tied to what the reader
 // is doing there: the headline hands over to the header as you leave the top,
@@ -175,22 +176,80 @@ export {prefersReducedMotion};
  * items take equal turns in order, so each one gets its moment with the whole
  * panel on screen. Before the panel starts holding still it shows the first
  * item; once it starts to leave, the last.
+ *
+ * `showStep` picks an item directly (a click on it): the panel changes to it
+ * at once, and the page glides to the scroll position where it is that
+ * item's turn, so scrolling on carries on from there instead of jumping
+ * back. The panel holds the picked item until the glide ends, or until the
+ * reader scrolls themselves.
  */
 export function usePanelStep(panelId: string, count: number, isEnabled: boolean) {
   const [step, setStep] = useState(0);
+  const held = useRef<number | null>(null);
+  // The tallest the panel has been. Summaries differ in length, and if the
+  // turns were measured against the panel's height of the moment, changing
+  // the summary would move the boundaries and could flip it straight back.
+  // Measured against the tallest seen, they only ever settle.
+  const tallest = useRef(0);
+  const travelOf = useCallback((container: HTMLElement, panel: HTMLElement) => {
+    tallest.current = Math.max(tallest.current, panel.offsetHeight);
+    return Math.max(1, container.getBoundingClientRect().height - tallest.current);
+  }, []);
+
+  // Scroll position a little way into item `index`'s turn: the least travel
+  // that shows it, and the first item stays clear of the header.
+  const positionOf = useCallback(
+    (index: number) => {
+      const panel = document.getElementById(panelId);
+      const container = panel?.parentElement;
+      if (!panel || !container) return null;
+      const box = container.getBoundingClientRect();
+      const stickyTop = parseFloat(getComputedStyle(panel).top) || 0;
+      return box.top + window.scrollY - stickyTop + ((index + 0.2) / count) * travelOf(container, panel);
+    },
+    [panelId, count, travelOf],
+  );
+
   useEffect(() => {
     const panel = document.getElementById(panelId);
     const container = panel?.parentElement;
     if (!panel || !container || !isEnabled) return;
-    return onScrollFrame(() => {
+    // The reader taking over the scroll releases a picked item.
+    const release = () => {
+      held.current = null;
+    };
+    const events = ['wheel', 'touchstart', 'keydown'] as const;
+    events.forEach(name => window.addEventListener(name, release, {passive: true}));
+    const stop = onScrollFrame(() => {
+      if (held.current !== null) return;
       const box = container.getBoundingClientRect();
       const stickyTop = parseFloat(getComputedStyle(panel).top) || 0;
       // How far the panel can travel while holding still.
-      const travel = Math.max(1, box.height - panel.offsetHeight);
-      const progress = clamp((stickyTop - box.top) / travel);
+      const progress = clamp((stickyTop - box.top) / travelOf(container, panel));
       const next = Math.min(count - 1, Math.floor(progress * count));
       setStep(current => (current === next ? current : next));
     });
-  }, [panelId, count, isEnabled]);
-  return step;
+    return () => {
+      stop();
+      events.forEach(name => window.removeEventListener(name, release));
+    };
+  }, [panelId, count, isEnabled, travelOf]);
+
+  const showStep = useCallback(
+    (index: number) => {
+      held.current = index;
+      setStep(index);
+      // Measure once the panel shows the picked summary.
+      requestAnimationFrame(() => {
+        const top = positionOf(index);
+        if (top === null || held.current !== index) return;
+        scrollPageTo(top, () => {
+          if (held.current === index) held.current = null;
+        });
+      });
+    },
+    [positionOf],
+  );
+
+  return {step, showStep};
 }

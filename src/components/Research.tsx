@@ -5,7 +5,8 @@ import {Link} from '@astryxdesign/core/Link';
 import {AspectRatio} from '@astryxdesign/core/AspectRatio';
 import {Collapsible} from '@astryxdesign/core/Collapsible';
 import {Divider} from '@astryxdesign/core/Divider';
-import {useMediaQuery} from '@astryxdesign/core/hooks';
+import {useClickableContainer, useMediaQuery} from '@astryxdesign/core/hooks';
+import {VisuallyHidden} from '@astryxdesign/core/VisuallyHidden';
 import {useEffect, useRef} from 'react';
 import {
   LINKS,
@@ -42,11 +43,41 @@ const SUMMARY_WIDTH = 'clamp(320px, 32vw, 420px)';
 const ROOMY_QUERY = '(min-width: 1280px) and (min-height: 860px)';
 const LIST_ID = 'publication-list';
 
-function Reference({pub, index, isActive}: {pub: Publication; index: number; isActive: boolean}) {
+function Reference({
+  pub,
+  index,
+  isActive,
+  onSelect,
+}: {
+  pub: Publication;
+  index: number;
+  isActive: boolean;
+  // Where the plain-words panel is shown, a click anywhere on the paper (bar
+  // its links) shows that paper in it.
+  onSelect?: () => void;
+}) {
   const base = `/images/projects/${pub.image.name}`;
   const tone = isActive ? 'primary' : 'secondary';
+  const containerRef = useRef<HTMLElement>(null);
+  const buttonRef = useRef<HTMLButtonElement>(null);
+  const clickable = useClickableContainer({containerRef, interactiveRef: buttonRef, onClick: onSelect, disabled: !onSelect});
   return (
-    <HStack as="li" gap={4} vAlign="start" aria-current={isActive ? 'true' : undefined}>
+    <HStack
+      as="li"
+      ref={containerRef}
+      gap={4}
+      vAlign="start"
+      aria-current={isActive ? 'true' : undefined}
+      onClick={onSelect ? clickable.onClick : undefined}
+      onMouseUp={onSelect ? clickable.onMouseUp : undefined}
+      onPointerDown={onSelect ? clickable.onPointerDown : undefined}>
+      {onSelect && (
+        <VisuallyHidden>
+          <button ref={buttonRef} type="button" onClick={onSelect}>
+            Show paper [{index + 1}] in plain words
+          </button>
+        </VisuallyHidden>
+      )}
       <StackItem>
         <VStack width={REF_NUMBER_WIDTH} paddingBlockStart={0.5}>
           <Text color={isActive ? 'accent' : 'secondary'} weight={isActive ? 'semibold' : 'normal'} hasTabularNumbers>
@@ -194,7 +225,7 @@ function PlainWords({index}: {index: number}) {
 
 export function Research() {
   const hasPanel = useMediaQuery(PANEL_QUERY);
-  const panelStep = usePanelStep(SUMMARY_ID, PUBLICATIONS.length, hasPanel);
+  const {step: panelStep, showStep} = usePanelStep(SUMMARY_ID, PUBLICATIONS.length, hasPanel);
   const followed = useFollowedItem(LIST_ID, !hasPanel);
   const current = hasPanel ? panelStep : followed;
   return (
@@ -234,7 +265,13 @@ export function Research() {
           <StackItem size="fill">
             <VStack as="ol" id={LIST_ID} gap={10} maxWidth={760} aria-label="Selected publications">
               {PUBLICATIONS.map((pub, i) => (
-                <Reference key={pub.title} pub={pub} index={i} isActive={i === current} />
+                <Reference
+                  key={pub.title}
+                  pub={pub}
+                  index={i}
+                  isActive={i === current}
+                  onSelect={hasPanel ? () => showStep(i) : undefined}
+                />
               ))}
             </VStack>
           </StackItem>

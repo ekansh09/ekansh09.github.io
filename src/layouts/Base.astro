@@ -112,6 +112,16 @@ const personLd = {
         /* Room under the list for the panel to hold still while the papers
            take their turns in it (components/scroll.ts usePanelStep). */
         #publication-list { padding-bottom: 16rem; }
+        /* A paper can be clicked to show it in the panel: the pointer says
+           so, a grey picture warms a little under it, and the keyboard focus
+           on its (visually hidden) button rings the whole paper. */
+        #publication-list > li { cursor: pointer; }
+        #publication-list > li:hover img[data-tone="grey"] { opacity: 0.8; filter: grayscale(0.6); }
+        #publication-list > li:has(button:focus-visible) {
+          outline: 2px solid var(--color-accent);
+          outline-offset: var(--spacing-2);
+          border-radius: var(--radius-element);
+        }
       }
       img[data-tone] { transition: filter 400ms ease, opacity 400ms ease; }
       img[data-tone="grey"] { filter: grayscale(1); opacity: 0.55; }
