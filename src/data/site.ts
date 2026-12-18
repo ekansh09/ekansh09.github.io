@@ -23,7 +23,7 @@ export const LINKS = {
 export const SEO = {
   title: 'Ekansh Chauhan | AI Engineer & Cancer Researcher',
   description:
-    'AI engineer and cancer researcher at CRUK Scotland Institute and the University of Glasgow. LLM agents, foundation models, computer vision, spatial transcriptomics and computational pathology, and selected AI consulting.',
+    'AI engineer and cancer researcher at CRUK Scotland Institute and the University of Glasgow: LLM agents, foundation models and computational pathology.',
   url: 'https://ekansh09.github.io/',
   image: 'https://ekansh09.github.io/images/social/og-cover.jpg',
 } as const;
