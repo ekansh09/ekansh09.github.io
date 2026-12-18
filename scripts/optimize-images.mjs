@@ -23,7 +23,7 @@ await ensure(`${OUT}/projects`);
 for (const file of await readdir(`${SRC}/projects`)) {
   if (!/\.(png|jpe?g)$/i.test(file)) continue;
   const name = path.parse(file).name;
-  for (const width of [480, 960]) {
+  for (const width of [320, 480, 640, 960]) {
     await webp(`${SRC}/projects/${file}`, `${OUT}/projects/${name}-${width}.webp`, width);
   }
 }
@@ -87,3 +87,23 @@ await sharp(Buffer.from(text))
   .toFile(`${OUT}/social/og-cover.jpg`);
 
 console.log('Images written to', OUT);
+
+// Site icons from the portrait: a round favicon, an opaque square for iOS
+// (which paints transparency black) and the two sizes a web manifest wants.
+const iconSource = await sharp(portrait)
+  .resize({width: 1024, height: 1024, fit: 'cover', position: 'attention'})
+  .toBuffer();
+const circle = size =>
+  Buffer.from(`<svg width="${size}" height="${size}"><circle cx="${size / 2}" cy="${size / 2}" r="${size / 2}"/></svg>`);
+for (const size of [32, 192, 512]) {
+  await sharp(iconSource)
+    .resize(size, size)
+    .composite([{input: circle(size), blend: 'dest-in'}])
+    .png({compressionLevel: 9, palette: true, quality: 90, effort: 10})
+    .toFile(size === 32 ? 'public/favicon-32.png' : `public/icon-${size}.png`);
+}
+await sharp(iconSource)
+  .resize(180, 180)
+  .flatten({background: '#f4f2ec'})
+  .png({compressionLevel: 9, palette: true, quality: 90, effort: 10})
+  .toFile('public/apple-touch-icon.png');

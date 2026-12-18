@@ -18,11 +18,11 @@ export default function NotFound() {
           contentWidth={640}
           content={
             <LayoutContent padding={6}>
-              <VStack gap={4} paddingBlock={10}>
+              <VStack gap={5} paddingBlock={10} minHeight="min(calc(100svh - 4rem), 40rem)" vAlign="center">
                 <Text type="label" color="accent" weight="semibold">
                   404
                 </Text>
-                <Heading level={1}>This page is not here</Heading>
+                <Heading level={1} type="display-2">This page is not here</Heading>
                 <Text type="large" color="secondary" as="p" display="block">
                   The link may be from an older version of the site.
                 </Text>

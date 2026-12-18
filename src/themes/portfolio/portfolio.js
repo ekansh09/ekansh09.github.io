@@ -64,15 +64,15 @@ export const portfolioTheme = {
     "--text-supporting-size": "var(--font-size-sm)",
     "--text-supporting-weight": "var(--font-weight-normal)",
     "--text-supporting-leading": "1.6667",
-    "--text-display-1-size": "var(--font-size-5xl)",
+    "--text-display-1-size": "clamp(2.6rem, 1.55rem + 4.4vw, 5.4rem)",
     "--text-display-1-weight": "var(--font-weight-normal)",
-    "--text-display-1-leading": "1.2381",
-    "--text-display-2-size": "var(--font-size-4xl)",
+    "--text-display-1-leading": "1.02",
+    "--text-display-2-size": "clamp(2.15rem, 1.45rem + 2.9vw, 3.9rem)",
     "--text-display-2-weight": "var(--font-weight-normal)",
-    "--text-display-2-leading": "1.2571",
-    "--text-display-3-size": "var(--font-size-3xl)",
+    "--text-display-2-leading": "1.08",
+    "--text-display-3-size": "clamp(1.75rem, 1.3rem + 1.7vw, 2.75rem)",
     "--text-display-3-weight": "var(--font-weight-normal)",
-    "--text-display-3-leading": "1.3793",
+    "--text-display-3-leading": "1.14",
     "--duration-fast-min": "95ms",
     "--duration-fast": "125ms",
     "--duration-fast-max": "165ms",
@@ -170,11 +170,11 @@ export const portfolioTheme = {
     "--color-data-gray-3": "light-dark(#919191, #919191)",
     "--color-data-gray-4": "light-dark(#6a6a6a, #6a6a6a)",
     "--color-data-gray-5": "light-dark(#474747, #474747)",
-    "--color-background-surface": "light-dark(#ffffff, #262626)",
-    "--color-background-body": "light-dark(#f1f1f1, #1b1b1b)",
-    "--color-background-card": "light-dark(#ffffff, #1b1b1b)",
-    "--color-background-popover": "light-dark(#ffffff, #1b1b1b)",
-    "--color-background-muted": "light-dark(#f1f1f1, #1b1b1b)",
+    "--color-background-surface": "light-dark(#fbfaf7, #111116)",
+    "--color-background-body": "light-dark(#f4f2ec, #0b0b0f)",
+    "--color-background-card": "light-dark(#ffffff, #17171d)",
+    "--color-background-popover": "light-dark(#ffffff, #1b1b22)",
+    "--color-background-muted": "light-dark(#f1eee6, #18181f)",
     "--color-background-inverted": "light-dark(#1b1b1b, #ffffff)",
     "--color-background-error-inverted": "light-dark(#af1320, #be4e49)",
     "--color-accent": "light-dark(#3b3a9e, #aaa6ff)",
@@ -279,11 +279,17 @@ export const portfolioTheme = {
   },
   localTokens: {
     "--astryx-theme-neutral-color-status-fill-accent": "light-dark(#0074e2, #6d9cfe)",
-    "--color-logo-tile": "light-dark(#ffffff, #ebebef)"
+    "--color-logo-tile": "light-dark(#ffffff, #ebebef)",
+    "--color-stain-nucleus": "light-dark(#4b3fa8, #8f86ff)",
+    "--color-stain-cytoplasm": "light-dark(#e9a7c4, #6d3a5c)",
+    "--color-stain-ground": "light-dark(#f7e9ef, #1a1320)"
   },
   __localTokenOwners: {
     "--astryx-theme-neutral-color-status-fill-accent": "neutral",
-    "--color-logo-tile": "portfolio"
+    "--color-logo-tile": "portfolio",
+    "--color-stain-nucleus": "portfolio",
+    "--color-stain-cytoplasm": "portfolio",
+    "--color-stain-ground": "portfolio"
   },
   __localTokenLineage: ["neutral","portfolio"],
   components: {
@@ -299,7 +305,7 @@ export const portfolioTheme = {
         "fontSize": "var(--text-heading-2-size)",
         "fontWeight": "var(--text-heading-2-weight)",
         "lineHeight": "var(--text-heading-2-leading)",
-        "scrollMarginTop": "calc(var(--spacing-10) * 2)"
+        "scrollMarginTop": "calc(var(--spacing-10) * 3)"
       },
       "level:3": {
         "fontFamily": "var(--font-family-heading)",
@@ -339,6 +345,9 @@ export const portfolioTheme = {
         "fontFamily": "var(--font-family-heading)",
         "fontSize": "var(--text-display-3-size)",
         "lineHeight": "var(--text-display-3-leading)"
+      },
+      "base": {
+        "letterSpacing": "-0.015em"
       }
     },
     "text": {
@@ -536,6 +545,13 @@ export const portfolioTheme = {
       "base": {
         "borderRadius": "var(--radius-container)",
         "overflow": "hidden"
+      }
+    },
+    "app-shell-header": {
+      "base": {
+        "backgroundColor": "color-mix(in oklab, var(--color-background-surface) 78%, transparent)",
+        "backdropFilter": "saturate(160%) blur(14px)",
+        "paddingInline": "max(var(--spacing-4), calc((100% - 1200px) / 2 + var(--spacing-4)))"
       }
     }
   },

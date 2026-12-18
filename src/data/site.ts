@@ -41,7 +41,8 @@ export const EXPERTISE = [
 
 export const HERO = {
   eyebrow: PERSON.identity,
-  headline: 'Deep learning for cancer biology, and applied AI that holds up in practice.',
+  headline: 'Deep learning for cancer biology,',
+  headlineSecond: 'and applied AI that holds up in practice.',
   summary:
     'I am a PhD researcher at the Cancer Research UK Scotland Institute and the University of Glasgow, building methods that combine spatial transcriptomics and histopathology images. Alongside research, I help teams design and ship machine learning, computer vision and LLM systems.',
   facts: [
@@ -415,6 +416,21 @@ export const EXPERIENCE: TimelineEntry[] = [
     logo: {src: '/images/affiliations/ui_educon.webp', alt: 'UI-Educon'},
   },
 ];
+
+// How a consulting engagement usually runs.
+export const PROCESS = [
+  {title: 'Frame', body: 'Pin down the question, the data you have and what success looks like.'},
+  {title: 'Prototype', body: 'A focused proof of concept on real data, in weeks rather than months.'},
+  {title: 'Evaluate', body: 'Honest metrics and failure analysis before anything reaches users.'},
+  {title: 'Ship', body: 'Hand over reproducible code, documentation and a path to production.'},
+] as const;
+
+export const QUICK_FACTS = [
+  {label: 'Based in', value: 'Glasgow, United Kingdom'},
+  {label: 'Now', value: 'PhD, Cancer Sciences · CRUK Scotland Institute'},
+  {label: 'Before', value: 'MS by Research (AI) · IIIT Hyderabad'},
+  {label: 'Open to', value: 'Collaborations, consulting and speaking'},
+] as const;
 
 export const CONTACT_TOPICS = [
   'Research collaboration',

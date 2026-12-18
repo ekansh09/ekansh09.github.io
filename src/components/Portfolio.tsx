@@ -20,6 +20,9 @@ import {About, Hero} from './Intro';
 import {News, Research} from './Research';
 import {Background, ClosingCall, Consulting, SiteFooter} from './Practice';
 import {ContactDialog} from './ContactDialog';
+import {MotionRoot, ScrollProgress, useActiveSection} from './motion';
+
+const SECTION_IDS = NAV.map(item => item.id);
 
 type Mode = 'system' | 'light' | 'dark';
 const MODES: Mode[] = ['system', 'light', 'dark'];
@@ -59,6 +62,7 @@ export default function Portfolio() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [contact, setContact] = useState<{key: number; topic: string | null} | null>(null);
   const [contactOpen, setContactOpen] = useState(false);
+  const active = useActiveSection(SECTION_IDS);
 
   // A menu link changes the hash; close the drawer when it does, so the
   // reader lands on the section rather than behind the menu.
@@ -93,7 +97,12 @@ export default function Portfolio() {
       label="Site"
       heading={brand}
       centerContent={NAV.map(item => (
-        <TopNavItem key={item.id} label={item.label} href={`#${item.id}`} />
+        <TopNavItem
+          key={item.id}
+          label={item.label}
+          href={`#${item.id}`}
+          isSelected={active === item.id}
+        />
       ))}
       endContent={
         <HStack gap={2} vAlign="center">
@@ -123,6 +132,7 @@ export default function Portfolio() {
                 key={item.id}
                 label={item.label}
                 href={`#${item.id}`}
+                isSelected={active === item.id}
                 onClick={() => setMenuOpen(false)}
               />
             ))}
@@ -140,21 +150,25 @@ export default function Portfolio() {
 
   return (
     <Theme theme={themes[defaultThemeSlug]} mode={mode}>
+      <MotionRoot>
+      <ScrollProgress />
       <AppShell height="auto" variant="surface" topNav={topNav} mobileNav={mobileNav}>
         <Layout
           height="auto"
-          contentWidth={1160}
+          contentWidth={1200}
           content={
             <LayoutContent padding={6}>
-              <VStack gap={10} paddingBlock={8}>
-                <Hero onContact={openContact} />
-                <About onContact={openContact} />
-                <Research />
-                <News />
-                <Consulting onContact={openContact} />
-                <Background />
-                <ClosingCall onContact={openContact} />
-                <SiteFooter />
+              <VStack gap={10}>
+                <Hero onContact={openContact} mode={mode} />
+                <VStack gap={10} paddingBlockEnd={8}>
+                  <About onContact={openContact} />
+                  <Research />
+                  <News />
+                  <Consulting onContact={openContact} />
+                  <Background />
+                  <ClosingCall onContact={openContact} mode={mode} />
+                  <SiteFooter />
+                </VStack>
               </VStack>
             </LayoutContent>
           }
@@ -168,6 +182,7 @@ export default function Portfolio() {
           />
         )}
       </AppShell>
+      </MotionRoot>
     </Theme>
   );
 }

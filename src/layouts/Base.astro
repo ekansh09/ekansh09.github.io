@@ -1,5 +1,9 @@
 ---
 import {EXPERTISE, LINKS, PERSON, SEO} from '../data/site';
+// The same files the theme's @font-face rules load; preloading them means the
+// first paint already uses the real fonts, so nothing shifts when they arrive.
+import bodyFont from '@fontsource-variable/figtree/files/figtree-latin-wght-normal.woff2?url';
+import headingFont from '@fontsource-variable/newsreader/files/newsreader-latin-wght-normal.woff2?url';
 
 interface Props {
   title?: string;
@@ -39,10 +43,12 @@ const personLd = {
     <meta name="robots" content={noindex ? 'noindex' : 'index, follow'} />
     <link rel="canonical" href={canonical} />
 
-    <link rel="icon" type="image/png" href="/favicon.png" />
-    <link rel="apple-touch-icon" href="/favicon.png" />
-    <meta name="theme-color" content="#f7f6f2" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#121216" media="(prefers-color-scheme: dark)" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <meta name="theme-color" content="#f4f2ec" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0b0b0f" media="(prefers-color-scheme: dark)" />
 
     <meta property="og:type" content="profile" />
     <meta property="og:url" content={canonical} />
@@ -60,7 +66,14 @@ const personLd = {
     <meta name="twitter:image" content={SEO.image} />
 
     <!-- Fonts are self-hosted through the portfolio theme (src/themes/portfolio). -->
-    <link rel="preload" as="image" href={PERSON.portrait.src} imagesrcset={PERSON.portrait.srcSet} imagesizes="(max-width: 760px) 92vw, 480px" />
+    <link rel="preload" as="font" type="font/woff2" href={bodyFont} crossorigin />
+    <link rel="preload" as="font" type="font/woff2" href={headingFont} crossorigin />
+    <!-- In-page links glide unless the reader asks for less motion. -->
+    <style is:global>
+      @media (prefers-reduced-motion: no-preference) {
+        html { scroll-behavior: smooth; }
+      }
+    </style>
 
     <script type="application/ld+json" set:html={JSON.stringify(personLd)} />
   </head>
