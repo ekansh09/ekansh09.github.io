@@ -75,12 +75,12 @@ export function useSmoothScroll() {
 }
 
 /**
- * While the reader is inside the pinned track, wheel scrolling runs at under
- * half speed and each wheel event moves at most a short way, so even a hard
- * flick glides through the papers one after another instead of flying past
- * them. When the wheel goes quiet between two papers, the page settles on the
- * nearer one. Nothing settles outside the track, so leaving it is never held
- * back.
+ * While the reader is inside the pinned track, wheel scrolling runs slower and
+ * under a top speed, so even a hard flick glides through the papers one after
+ * another instead of flying past them. When the wheel goes quiet between two
+ * papers, the page settles on the next one in the direction of travel, or
+ * back if the reader barely moved. Nothing settles outside the track, so
+ * leaving it is never held back.
  */
 export function usePinnedGlide(trackId: string, stageId: string, count: number, isEnabled: boolean) {
   useEffect(() => {
@@ -117,12 +117,12 @@ export function usePinnedGlide(trackId: string, stageId: string, count: number, 
       if (Math.abs(next - target) > 1) instance.scrollTo(next, {duration: 0.7});
     };
 
-    // A little over half speed, and never faster than about 1.1px per millisecond.
+    // Three-quarter speed, and never faster than about 1.4px per millisecond.
     const zone = () => ({
       from: start,
       to: end,
-      speed: 0.6,
-      maxRate: 1.1,
+      speed: 0.75,
+      maxRate: 1.4,
       onWheel: (towards: number) => {
         direction = towards;
         window.clearTimeout(timer);

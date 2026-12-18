@@ -81,7 +81,7 @@ export function ContactDialog({
       <VStack gap={5} padding={6}>
         <DialogHeader
           title="Get in touch"
-          subtitle="Research collaboration, consulting or just a conversation."
+          subtitle="Research collaboration, consulting or just a conversation. Say hi about anything, I reply to every message."
           onOpenChange={onOpenChange}
         />
 

@@ -226,7 +226,6 @@ export function Hero({onContact}: {onContact: OpenContact}) {
                 target="_blank"
                 rel="noopener"
               />
-              <Text color="secondary">Say hi about anything, I reply to every message.</Text>
             </HStack>
 
             <HStack gap={4} wrap="wrap" vAlign="center">
