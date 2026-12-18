@@ -53,7 +53,7 @@ export function getLenis() {
       autoRaf: true,
       // How much of the remaining distance each frame covers: high enough
       // that the page keeps up with the hand, with only a short ease at the end.
-      lerp: 0.25,
+      lerp: 0.16,
       anchors: true,
       stopInertiaOnNavigate: true,
       // Dialogs (the contact form, the phone menu) and any inner scroller
@@ -119,12 +119,12 @@ export function usePinnedGlide(trackId: string, stageId: string, count: number, 
       if (Math.abs(next - target) > 1) instance.scrollTo(next, {duration: 0.45});
     };
 
-    // Three-quarter speed, and never faster than about 1.4px per millisecond.
+    // A little under full speed, and never faster than about 1.7px per millisecond.
     const zone = () => ({
       from: start,
       to: end,
-      speed: 0.75,
-      maxRate: 1.4,
+      speed: 0.85,
+      maxRate: 1.7,
       onWheel: (towards: number) => {
         direction = towards;
         window.clearTimeout(timer);
