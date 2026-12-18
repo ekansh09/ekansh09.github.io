@@ -241,11 +241,11 @@ export const PUBLICATIONS: Publication[] = [
 export const RESEARCH_THEMES = [
   {
     title: 'Spatial transcriptomics × histopathology',
-    body: 'Learning joint representations of gene expression and tissue morphology to map cell interactions in the tumour microenvironment, with a focus on mesothelioma.',
+    body: 'Learning joint representations of gene expression and tissue morphology to map cell interactions in the tumour microenvironment.',
   },
   {
     title: 'Computational pathology',
-    body: 'Weakly supervised and multiple-instance learning on whole-slide images for tumour subtyping, grading and biomarker scoring, including HER2, glioma and lupus nephritis.',
+    body: 'Weakly supervised and multiple-instance learning on whole-slide images for tumour subtyping, grading and biomarker scoring.',
   },
   {
     title: 'Efficient medical AI',
@@ -503,7 +503,7 @@ export const ENGINEERING: {
     {label: 'Infrastructure and MLOps', items: 'Docker, Bubblewrap, Nginx, MLflow, Langfuse, Slurm, HPC, Git, CI/CD'},
     {label: 'Languages', items: 'Python, Java, SQL'},
   ],
-  stackNote: 'And a good deal more picked up along the way. I am always keen to learn something new.',
+  stackNote: '…and much more. Always keen to learn.',
 };
 
 export type TimelineEntry = {
