@@ -197,7 +197,7 @@ export function Hero({onContact}: {onContact: OpenContact}) {
 
             <Text type="large" as="p" display="block" textWrap="pretty">
               <RunIn>Abstract</RunIn>
-              {HERO.abstract}
+              <Rich segments={HERO.abstract} />
             </Text>
 
             <VStack as="nav" gap={3} aria-label="Where to start">
