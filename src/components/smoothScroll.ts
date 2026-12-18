@@ -51,7 +51,9 @@ export function getLenis() {
   if (!lenis) {
     lenis = new Lenis({
       autoRaf: true,
-      lerp: 0.1,
+      // How much of the remaining distance each frame covers: high enough
+      // that the page keeps up with the hand, with only a short ease at the end.
+      lerp: 0.25,
       anchors: true,
       stopInertiaOnNavigate: true,
       // Dialogs (the contact form, the phone menu) and any inner scroller
@@ -114,7 +116,7 @@ export function usePinnedGlide(trackId: string, stageId: string, count: number, 
       const progress = (target - start) / stepLength;
       const index = direction > 0 ? Math.floor(progress + 0.8) : Math.ceil(progress - 0.8);
       const next = start + Math.min(count - 1, Math.max(0, index)) * stepLength;
-      if (Math.abs(next - target) > 1) instance.scrollTo(next, {duration: 0.7});
+      if (Math.abs(next - target) > 1) instance.scrollTo(next, {duration: 0.45});
     };
 
     // Three-quarter speed, and never faster than about 1.4px per millisecond.
