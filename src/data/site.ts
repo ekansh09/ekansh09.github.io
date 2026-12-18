@@ -103,7 +103,7 @@ export const ABOUT: Segment[][] = [
     },
     ' and ',
     {text: 'Prof. Kevin Blyth', href: 'https://www.gla.ac.uk/schools/cancersciences/staff/kevinblyth/'},
-    '. It studies cell interactions in the tumour microenvironment, developing deep learning methods that combine spatial transcriptomics with histopathology images. I am part of ',
+    '. It studies cell interactions in the tumour microenvironment, developing deep learning methods that combine spatial transcriptomics with histopathology images. I am also part of ',
     {text: 'PREDICT-Meso', href: 'https://www.predictmeso.com/'},
     ', a European consortium studying the early stages of mesothelioma.',
   ],
