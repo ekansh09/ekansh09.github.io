@@ -4,8 +4,9 @@ import {Heading, Text} from '@astryxdesign/core/Text';
 import {Link} from '@astryxdesign/core/Link';
 import {AspectRatio} from '@astryxdesign/core/AspectRatio';
 import {Collapsible} from '@astryxdesign/core/Collapsible';
+import {Divider} from '@astryxdesign/core/Divider';
 import {useMediaQuery} from '@astryxdesign/core/hooks';
-import {useEffect, useRef} from 'react';
+import {useEffect, useRef, useState} from 'react';
 import {
   LINKS,
   NEWS,
@@ -29,15 +30,15 @@ const NEWS_TEXT_WIDTH = 'min(100%, 720px)';
 //   >=1024 wide and >=740 tall: the section pins below the header and the
 //           page scrolls through the papers one at a time. The current paper
 //           is in full ink with its picture in colour, the others are grey,
-//           and a large plate beside the list shows the current paper's organ.
+//           and a panel beside the list tells the current paper in plain words.
 //   otherwise: a plain list; the paper nearest the reading line is the
-//           current one, with the same grey and colour treatment.
+//           current one, with the same grey and colour treatment, and each
+//           paper's plain-words summary folds open under it.
 const PIN_QUERY = '(min-width: 1024px) and (min-height: 740px)';
-const PLATE_WIDTH = 'clamp(300px, 30vw, 400px)';
+const SUMMARY_WIDTH = 'clamp(320px, 32vw, 420px)';
 const TRACK_ID = 'publications-track';
 const STAGE_ID = 'publications-stage';
 const LIST_ID = 'publication-list';
-const PLATE_IMAGE_ID = 'plate-image';
 
 function Reference({pub, index, isActive}: {pub: Publication; index: number; isActive: boolean}) {
   const base = `/images/projects/${pub.image.name}`;
@@ -77,6 +78,19 @@ function Reference({pub, index, isActive}: {pub: Publication; index: number; isA
               </Link>
             ))}
           </HStack>
+          <VStack id={`pub-plain-${index + 1}`} paddingBlockStart={1}>
+            <Collapsible defaultIsOpen={false} trigger={<Text type="supporting" weight="medium">In plain words</Text>}>
+              <VStack gap={4} paddingBlockStart={2}>
+                <Text type="supporting" color="secondary" textWrap="pretty">
+                  <Text type="inherit" color="accent" weight="semibold">
+                    {pub.summary.figure.value}
+                  </Text>{' '}
+                  {pub.summary.figure.label}
+                </Text>
+                <SummaryParts pub={pub} />
+              </VStack>
+            </Collapsible>
+          </VStack>
         </VStack>
       </StackItem>
       <StackItem>
@@ -98,22 +112,66 @@ function Reference({pub, index, isActive}: {pub: Publication; index: number; isA
   );
 }
 
-/**
- * The large figure beside the publication list on wide screens: it shows the
- * organ each paper studies, changing as the reader moves down the list, like
- * the plates of an anatomy atlas.
- */
-function Plate({index}: {index: number}) {
-  const pub = PUBLICATIONS[index];
-  const isFirst = useRef(true);
+const FIGURE_COUNT_MS = 700;
+const SUMMARY_PART = 'summary-part';
 
-  // Fetch every plate once, so a change never shows an empty frame.
+/** The headline figure counts up to its value when a paper becomes current. */
+function useCountUp(value: string, key: number) {
+  const [shown, setShown] = useState(value);
   useEffect(() => {
-    PUBLICATIONS.forEach(item => {
-      const image = new Image();
-      image.src = `/images/projects/${item.image.name}-640.webp`;
-    });
-  }, []);
+    // Only plain figures count ("83.52%", "547", "106×"); ranges stay as written.
+    const match = /^(\d+(?:\.\d+)?)(\D*)$/.exec(value);
+    if (!match || prefersReducedMotion()) {
+      setShown(value);
+      return;
+    }
+    const target = parseFloat(match[1]);
+    const decimals = match[1].split('.')[1]?.length ?? 0;
+    const start = performance.now();
+    let frame = 0;
+    const tick = (now: number) => {
+      const t = Math.min(1, (now - start) / FIGURE_COUNT_MS);
+      const eased = 1 - Math.pow(1 - t, 3);
+      setShown(`${(target * eased).toFixed(decimals)}${match[2]}`);
+      if (t < 1) frame = requestAnimationFrame(tick);
+    };
+    frame = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(frame);
+  }, [value, key]);
+  return shown;
+}
+
+function SummaryParts({pub}: {pub: Publication}) {
+  const parts = [
+    {label: 'The problem', text: pub.summary.problem},
+    {label: 'What we did', text: pub.summary.approach},
+    {label: 'What we found', text: pub.summary.result},
+  ];
+  return (
+    <VStack gap={4}>
+      {parts.map((part, i) => (
+        <VStack key={part.label} gap={1} id={`${SUMMARY_PART}-${i + 1}`}>
+          <Text type="supporting" weight="semibold" color="accent">
+            {part.label}
+          </Text>
+          <Text textWrap="pretty" as="p" display="block">
+            {part.text}
+          </Text>
+        </VStack>
+      ))}
+    </VStack>
+  );
+}
+
+/**
+ * Beside the pinned list on wide screens: the current paper in plain words.
+ * Its headline figure counts up and the three parts rise in one after another
+ * each time the reader moves to the next paper.
+ */
+function PlainWords({index}: {index: number}) {
+  const pub = PUBLICATIONS[index];
+  const figure = useCountUp(pub.summary.figure.value, index);
+  const isFirst = useRef(true);
 
   useEffect(() => {
     if (isFirst.current) {
@@ -121,40 +179,40 @@ function Plate({index}: {index: number}) {
       return;
     }
     if (prefersReducedMotion()) return;
-    document.getElementById(PLATE_IMAGE_ID)?.animate(
-      [
-        {opacity: 0, transform: 'translateY(16px) scale(0.96)'},
-        {opacity: 1, transform: 'none'},
-      ],
-      {duration: 480, easing: 'cubic-bezier(0.2, 0, 0, 1)'},
-    );
+    ['summary-figure', ...[1, 2, 3].map(n => `${SUMMARY_PART}-${n}`)].forEach((id, i) => {
+      document.getElementById(id)?.animate(
+        [
+          {opacity: 0, transform: 'translateY(10px)'},
+          {opacity: 1, transform: 'none'},
+        ],
+        {duration: 420, delay: i * 70, easing: 'cubic-bezier(0.2, 0, 0, 1)', fill: 'backwards'},
+      );
+    });
   }, [index]);
 
   return (
-    <VStack as="figure" id="research-plate" gap={3} width={PLATE_WIDTH}>
-      <AspectRatio ratio={1} fit="contain">
-        <img
-          id={PLATE_IMAGE_ID}
-          src={`/images/projects/${pub.image.name}-640.webp`}
-          alt={pub.image.alt}
-          width={640}
-          height={640}
-          loading="lazy"
-          decoding="async"
-        />
-      </AspectRatio>
-      <figcaption>
-        <Text type="supporting" color="secondary">
-          <Text type="inherit" color="primary" weight="semibold">
-            Fig. 2
-          </Text>
-          {'\u2002'}
-          {pub.image.subject}, studied in{' '}
-          <Text type="inherit" color="accent" weight="semibold" hasTabularNumbers>
-            [{index + 1}]
-          </Text>
+    <VStack as="aside" id="paper-summary" gap={6} width={SUMMARY_WIDTH} aria-label={`Paper [${index + 1}] in plain words`}>
+      <Text type="supporting" color="secondary">
+        <Text type="inherit" color="primary" weight="semibold">
+          In plain words
         </Text>
-      </figcaption>
+        {'\u2002'}
+        <Text type="inherit" color="accent" weight="semibold" hasTabularNumbers>
+          [{index + 1}]
+        </Text>
+        {'\u2002'}
+        {pub.image.subject}
+      </Text>
+      <VStack gap={1} id="summary-figure">
+        <Text type="display-2" color="accent" hasTabularNumbers>
+          {figure}
+        </Text>
+        <Text color="secondary" textWrap="pretty">
+          {pub.summary.figure.label}
+        </Text>
+      </VStack>
+      <Divider />
+      <SummaryParts pub={pub} />
     </VStack>
   );
 }
@@ -192,13 +250,13 @@ export function Research() {
 
       <VStack id={TRACK_ID}>
         <VStack id={STAGE_ID} gap={5} vAlign="center">
-          <HStack gap={3} hAlign="between" vAlign="end" wrap="wrap">
+          <HStack gap={4} vAlign="end" wrap="wrap">
             <Heading level={3}>Selected publications</Heading>
             <Link href={LINKS.scholar} isExternalLink weight="medium" type="supporting">
               Full list on Google Scholar
             </Link>
           </HStack>
-          <HStack gap={10} vAlign="center">
+          <HStack gap={10} vAlign="start">
             <StackItem size="fill">
               <VStack as="ol" id={LIST_ID} gap={5} maxWidth={760} aria-label="Selected publications">
                 {PUBLICATIONS.map((pub, i) => (
@@ -206,7 +264,7 @@ export function Research() {
                 ))}
               </VStack>
             </StackItem>
-            <Plate index={current} />
+            <PlainWords index={current} />
           </HStack>
         </VStack>
       </VStack>

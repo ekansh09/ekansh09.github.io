@@ -127,6 +127,14 @@ export type Publication = {
   venue: string;
   year: number;
   image: {name: string; alt: string; subject: string};
+  // A plain-language summary, written from the paper's own abstract: one
+  // headline figure, then the problem, what was done and what was found.
+  summary: {
+    figure: {value: string; label: string};
+    problem: string;
+    approach: string;
+    result: string;
+  };
   links: {label: string; href: string}[];
 };
 
@@ -137,6 +145,15 @@ export const PUBLICATIONS: Publication[] = [
     venue: 'Nature',
     year: 2026,
     image: {name: 'mapk', subject: 'The large intestine', alt: 'Illustration of the large intestine highlighting colorectal cancer'},
+    summary: {
+      figure: {value: '4 days', label: 'for bowel tumour cells in mice to change identity under a KRAS-blocking drug'},
+      problem:
+        'New drugs block the MAPK growth signal behind many bowel cancers (KRAS is mutated in 40–50% of them, BRAF in 10%), but tumours usually stop responding.',
+      approach:
+        'In mouse models of advanced bowel cancer, the team followed tumour cells under these drugs with single-cell and spatial gene-expression maps.',
+      result:
+        'Instead of dying, the cells switch to a different stem-like state that keeps dividing. Early metastases, before that flexibility develops, responded almost completely, and tumours that cannot switch (with RNF43 mutations) respond strongly, explaining exceptional responses seen in some patients.',
+    },
     links: [{label: 'Paper', href: 'https://www.nature.com/articles/s41586-025-09916-w'}],
   },
   {
@@ -145,6 +162,15 @@ export const PUBLICATIONS: Publication[] = [
     venue: 'Journal of Pathology Informatics',
     year: 2025,
     image: {name: 'her2', subject: 'Breast tissue, HER2 stained', alt: 'HER2-stained breast tissue slide with a patch grid and magnified view'},
+    summary: {
+      figure: {value: '83.52%', label: 'F1 score for sorting HER2 into 0, low and high, ahead of every other method we tested'},
+      problem:
+        'Breast cancer treatment depends on scoring the HER2 marker as 0, low or high, and new drugs may help HER2-low patients. Scoring by eye is slow, and pathologists often disagree.',
+      approach:
+        'We built a dataset of HER2 slides from 500 patients, each scored by two pathologists, and compared three kinds of deep learning model: whole-slide, slide-as-a-bag-of-patches and patch-by-patch.',
+      result:
+        'The simplest won: a network that looks at the whole slide at low resolution, steady across ten test splits. Its remaining mistakes sit between HER2-0 and HER2-low, where the staining differences are subtle.',
+    },
     links: [
       {label: 'Paper', href: 'https://doi.org/10.1016/j.jpi.2025.100529'},
       {label: 'PubMed', href: 'https://pubmed.ncbi.nlm.nih.gov/41446275/'},
@@ -157,6 +183,15 @@ export const PUBLICATIONS: Publication[] = [
     venue: 'Nature Scientific Data',
     year: 2024,
     image: {name: 'ipd_brain', subject: 'The brain', alt: 'Cross-section of a human brain with histopathology-style cellular detail'},
+    summary: {
+      figure: {value: '92.64%', label: 'AUC for telling low- from high-grade glioma, from a routine tissue slide'},
+      problem:
+        'Diagnosing gliomas combines what the tissue looks like with molecular tests on extra stained slides, and most public brain-tumour slide collections use frozen tissue with poorer detail, from a narrow range of populations.',
+      approach:
+        'We released IPD-Brain: 547 high-quality slides from 367 Indian patients, perhaps the largest such collection in Asia, with clinical details and biomarker results for each, open to all researchers.',
+      result:
+        'Models trained on it read glioma subtype, grade and biomarkers such as Ki67 straight from the routine slide, without the extra stains.',
+    },
     links: [
       {label: 'Paper', href: 'https://doi.org/10.1038/s41597-024-04225-9'},
       {label: 'Code', href: 'https://github.com/ekansh09/'},
@@ -168,6 +203,14 @@ export const PUBLICATIONS: Publication[] = [
     venue: 'MIDL',
     year: 2024,
     image: {name: 'lupus', subject: 'The kidney', alt: 'Anatomical cross-section illustration of a kidney'},
+    summary: {
+      figure: {value: '91%', label: 'AUC in telling the membranous and diffuse classes of lupus nephritis apart'},
+      problem:
+        'Classifying lupus nephritis, kidney damage caused by lupus, has meant experts labelling every glomerulus (the kidney’s tiny filters) on each slide, which is slow and hard to scale.',
+      approach:
+        'LupusNet learns from a single label per slide. We trained it on the largest multi-stained lupus nephritis slide dataset of its kind, from Indian patients.',
+      result: 'Without any glomerulus-level labels it reached an F1 score of 77.3% and an accuracy of 81.1%.',
+    },
     links: [
       {label: 'Paper', href: 'https://openreview.net/forum?id=c1AfNZoSyQ'},
       {label: 'Code', href: 'https://github.com/ekansh09/'},
@@ -179,6 +222,15 @@ export const PUBLICATIONS: Publication[] = [
     venue: 'MICCAI Workshop (FAIR)',
     year: 2022,
     image: {name: 'lrhnet', subject: 'The heart', alt: 'Cross-sectional illustration of a human heart'},
+    summary: {
+      figure: {value: '106×', label: 'fewer parameters than the large model it learns from'},
+      problem:
+        'Heart disease causes about a third of deaths worldwide. Spotting it in an ECG usually takes 12 electrodes and large models that need a lot of memory, out of reach for wearables.',
+      approach:
+        'LRH-Net is a network of just 84,516 parameters that reads fewer leads and is taught by larger “teacher” models trained on all twelve. We trained and tested it on 43,101 ECGs covering 24 conditions.',
+      result:
+        'It runs 76% faster than its teacher, and the teaching lifted its performance on fewer leads by up to 3.25%: small enough for a wearable device.',
+    },
     links: [
       {label: 'Paper', href: 'https://link.springer.com/chapter/10.1007/978-3-031-18523-6_18'},
       {label: 'Code', href: 'https://github.com/ekansh09/'},
