@@ -1,73 +1,59 @@
-# Ekansh Chauhan's Personal Website
+# ekansh09.github.io
 
-Welcome to the GitHub repository for my personal website! This project showcases my academic, research, and professional journey. The website is designed to provide insights into my work, including research projects, educational background, teaching experience, and much more.
+Personal site of Ekansh Chauhan, AI Engineer & Cancer Researcher: research, publications, news, consulting and background. Live at [ekansh09.github.io](https://ekansh09.github.io/).
 
-## Features
+## Stack
 
-- **About Me**: A brief overview of my academic and professional background.
-- **Research**: Detailed descriptions of my research projects, including publications and links to code (if available).
-- **Work Experience**: Information about internships, research fellowships, and professional roles I've undertaken.
-- **Teaching Experience**: Courses I have taught or assisted with, along with my responsibilities.
-- **Education**: My academic journey, including institutions, degrees, and achievements.
-- **News & Announcements**: Recent updates about my work, publications, and milestones.
-- **Social Links**: Easy access to my LinkedIn, GitHub, Google Scholar, and more.
-- **Personal Details**: A glimpse into my personal life, including interests, hobbies, and special moments.
+- [Astro](https://astro.build) renders the page to static HTML at build time.
+- React 19 with the [Astryx](https://www.npmjs.com/package/@astryxdesign/core) design system for every component. The page hydrates when the browser is idle, for the contact form, mobile menu and colour-mode toggle.
+- A local Astryx theme, `src/themes/portfolio`, sets the page like a printed research paper: warm paper and black ink, one haematoxylin-violet accent, Newsreader for headings and reading text, Figtree for the interface (both self-hosted and preloaded).
+- The page reads like a paper: a title block with author line, affiliations, abstract and keywords; numbered sections; publications as a numbered reference list. There is no decorative animation.
+- GitHub Actions builds the site and publishes it to GitHub Pages on every push to `main`.
 
-## Upcoming Features
+## Editing content
 
-- **What's Happening in My Personal Space**: Updates about my personal life, adventures, and achievements.
-- **Gallery**: A curated collection of my favorite photos and special clicks.
-- **Special Moments**: Highlights from my personal and professional journey.
+All content lives in **`src/data/site.ts`**: identity, about text, publications, news, consulting services, education and experience. Edit it and the page follows. Links inside prose are written as `{text, href}` segments.
 
-## Technologies Used
+Images:
 
-- **HTML5**: For the structure of the website.
-- **CSS3**: For styling and layout, using a custom stylesheet.
-- **Bootstrap 4**: To ensure responsiveness and consistent design.
-- **FontAwesome**: For icons and visual enhancements.
-- **JavaScript**: For dynamic behavior and interactivity.
-- **Google Fonts**: To use the Roboto font family for a clean and professional look.
+1. Put the original in `assets-src/images/...`. Originals are kept but not deployed.
+2. Run `npm run images` to write the web versions to `public/images/`: resized WebP files, the 1200×630 link-preview card, and the favicon, touch and manifest icons made from the portrait.
+3. For a new publication, name its image in `PUBLICATIONS` by file name without the extension.
 
-## How to Use
+The résumé is `public/assets/ekansh_resume.pdf`. Replace the file to update it, keeping the same name.
 
-1. Clone the repository:
-   ```bash
-   git clone https://github.com/ekansh09/ekansh09.github.io.git
-   ```
-2. Navigate to the project directory:
-   ```bash
-   cd ekansh09.github.io
-   ```
-3. Open `index.html` in your preferred web browser to view the website locally.
-4. To deploy updates, push changes to the `main` branch of this repository (GitHub Pages is automatically configured).
+## Commands
 
-## Folder Structure
+| Command | What it does |
+| --- | --- |
+| `npm install` | Install dependencies (Node 22.23 or later) |
+| `npm run dev` | Local dev server at http://localhost:4321 |
+| `npm run build` | Build the static site into `dist/` |
+| `npm run preview` | Serve the built site locally |
+| `npm run images` | Regenerate web images from `assets-src/images` |
+| `npm run doctor` | Astryx checks on the built site (also run in CI) |
 
-- **`css/`**: Contains custom stylesheets.
-- **`images/`**: Stores all images used across the site, including profile pictures and project visuals.
-- **`assets/`**: Contains downloadable files like my resume.
-- **`index.html`**: The main file of the website.
+After changing `src/themes/portfolio/portfolioTheme.ts`, run `npx astryx theme build src/themes/portfolio/portfolioTheme.ts` and commit the regenerated files beside it.
 
-## Website Preview
+## Layout
 
-You can visit the live website at [ekansh09.github.io](https://ekansh09.github.io/).
+```
+src/
+  data/site.ts          all content
+  components/           page sections (React + Astryx)
+  layouts/Base.astro    <head>: SEO, Open Graph, structured data
+  pages/                index and 404
+  themes/portfolio/     the site theme (source and built output)
+public/                 files served as-is (images, icons, manifest, résumé, snake game)
+assets-src/images/      original images, not deployed
+scripts/                image pipeline and helpers
+.github/workflows/      GitHub Pages deployment
+```
 
-## Future Enhancements
+## Contact form
 
-- Add a blog section for sharing thoughts and insights.
-- Implement advanced animations and transitions.
-- Introduce a contact form with backend integration.
+The form posts to [Web3Forms](https://web3forms.com) with a public access key. The key only allows delivery to the site owner's inbox.
 
-## Credits
+## Licence
 
-- Designed and developed by **Ekansh Chauhan**.
-- Special thanks to my friends for their valuable input and for making the process fun and memorable.
-- Inspiration from various academic and personal portfolio designs.
-
-## License
-
-This project is licensed under the MIT License. Feel free to use and modify the code for personal or academic purposes. Attribution would be appreciated!
-
----
-
-Thank you for visiting my website! If you have any questions, feel free to [reach out](mailto:echauhan09@gmail.com).
+MIT. Feel free to reuse the code; attribution is appreciated. The content, photographs and publication images are not covered by the licence.

@@ -1,0 +1,10 @@
+---
+import Base from '../layouts/Base.astro';
+import Portfolio from '../components/Portfolio';
+---
+
+<Base>
+  <!-- Rendered to static HTML at build time; hydrated when the browser is idle
+       so the contact dialog, menu and colour toggle become interactive. -->
+  <Portfolio client:idle />
+</Base>

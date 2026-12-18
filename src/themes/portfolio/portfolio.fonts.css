@@ -1,0 +1,4 @@
+/* Self-hosted fonts named by the portfolio theme. Latin subsets are fetched
+   only when used, via each face's unicode-range. */
+@import '@fontsource-variable/figtree/wght.css';
+@import '@fontsource-variable/newsreader/wght.css';

@@ -1,0 +1,124 @@
+---
+import {EXPERTISE, LINKS, PERSON, SEO} from '../data/site';
+// The same files the theme's @font-face rules load; preloading them means the
+// first paint already uses the real fonts, so nothing shifts when they arrive.
+import bodyFont from '@fontsource-variable/figtree/files/figtree-latin-wght-normal.woff2?url';
+import headingFont from '@fontsource-variable/newsreader/files/newsreader-latin-wght-normal.woff2?url';
+
+interface Props {
+  title?: string;
+  description?: string;
+  noindex?: boolean;
+}
+
+const {title = SEO.title, description = SEO.description, noindex = false} = Astro.props;
+const canonical = new URL(Astro.url.pathname, SEO.url).href;
+
+const personLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: PERSON.name,
+  url: SEO.url,
+  image: `${SEO.url}images/profile/ekansh_profile.jpg`,
+  jobTitle: PERSON.identity,
+  description: SEO.description,
+  affiliation: [
+    {'@type': 'Organization', name: 'Cancer Research UK Scotland Institute', url: 'https://www.crukscotlandinstitute.ac.uk/'},
+    {'@type': 'CollegeOrUniversity', name: 'University of Glasgow', url: 'https://www.gla.ac.uk/'},
+  ],
+  alumniOf: {'@type': 'CollegeOrUniversity', name: 'IIIT Hyderabad', url: 'https://www.iiit.ac.in/'},
+  sameAs: [LINKS.linkedin, LINKS.github, LINKS.scholar],
+  knowsAbout: [...EXPERTISE, 'Histopathology', 'Cancer AI', 'Healthcare AI'],
+};
+---
+
+<!doctype html>
+<html lang="en-GB">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="author" content={PERSON.name} />
+    <meta name="robots" content={noindex ? 'noindex' : 'index, follow'} />
+    <link rel="canonical" href={canonical} />
+
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0e0e10" media="(prefers-color-scheme: dark)" />
+
+    <meta property="og:type" content="profile" />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:site_name" content={PERSON.name} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={SEO.image} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={`${PERSON.name}, ${PERSON.identity}`} />
+    <meta property="og:locale" content="en_GB" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={SEO.image} />
+
+    <!-- Fonts are self-hosted through the portfolio theme (src/themes/portfolio). -->
+    <link rel="preload" as="font" type="font/woff2" href={bodyFont} crossorigin />
+    <link rel="preload" as="font" type="font/woff2" href={headingFont} crossorigin />
+    <!-- In-page links glide unless the reader asks for less motion. Once the
+         smooth scroll (components/smoothScroll.ts) takes over it adds the
+         lenis class, and the browser's own smoothing must step aside or the
+         two fight frame by frame. The other rules are Lenis's own stylesheet,
+         set here because the page imports no CSS. -->
+    <style is:global>
+      @media (prefers-reduced-motion: no-preference) {
+        html { scroll-behavior: smooth; }
+      }
+      html.lenis { scroll-behavior: auto; }
+      html.lenis, html.lenis body { height: auto; }
+      .lenis:not(.lenis-autoToggle).lenis-stopped { overflow: clip; }
+      .lenis [data-lenis-prevent] { overscroll-behavior: contain; }
+      .lenis.lenis-smooth iframe { pointer-events: none; }
+      /* The header's copy of the headline appears only once the masthead
+         headline has scrolled away (components/scroll.ts), and only where the
+         header has room for a second line. */
+      #header-brand { position: relative; }
+      #header-identity { opacity: 0; position: absolute; top: 100%; left: 0; white-space: nowrap; }
+      @media (max-width: 899px) {
+        #header-identity { display: none; }
+      }
+      /* Selected publications (components/Research.tsx). On wide, tall
+         screens the section pins below the 48px header. After it come four
+         invisible spacers, one per paper after the first, each 80svh of
+         scrolling; a wheel or trackpad flick moves one paper at a time
+         (components/scroll.ts useWheelSteps). The plain-words panel shows only
+         there; elsewhere each paper folds its summary open under itself. In
+         both, the current paper's picture is in colour and the others grey. */
+      #paper-summary,
+      [id^="pub-step-"] { display: none; }
+      @media (min-width: 1024px) and (min-height: 740px) {
+        #publications-stage { position: sticky; top: 48px; height: calc(100svh - 48px); }
+        [id^="pub-step-"] { display: block; height: 80svh; }
+        #paper-summary { display: flex; }
+        [id^="pub-plain-"] { display: none; }
+      }
+      img[data-tone] { transition: filter 400ms ease, opacity 400ms ease; }
+      img[data-tone="grey"] { filter: grayscale(1); opacity: 0.55; }
+      #publication-list .astryx-text,
+      #publication-list a { transition: color 300ms ease; }
+      @media (prefers-reduced-motion: reduce) {
+        img[data-tone],
+        #publication-list .astryx-text,
+        #publication-list a { transition: none; }
+      }
+    </style>
+
+    <script type="application/ld+json" set:html={JSON.stringify(personLd)} />
+  </head>
+  <body>
+    <slot />
+  </body>
+</html>
