@@ -81,13 +81,26 @@ const personLd = {
       @media (max-width: 899px) {
         #header-identity { display: none; }
       }
-      /* Selected publications (components/Research.tsx): from 1024px the list
-         sits beside a pinned plate that follows the paper being read, and the
-         small thumbnails hide; below that, only the list with thumbnails. */
+      /* Selected publications (components/Research.tsx). On wide, tall
+         screens the section pins below the 48px header while the track
+         scrolls past: one step of 45svh for each paper after the first (five
+         papers, four steps). The plate shows only there. Elsewhere the list
+         scrolls normally. In both, the current paper's picture is in colour
+         and the others are grey. */
       #research-plate { display: none; }
-      @media (min-width: 1024px) {
-        #research-plate { display: flex; position: sticky; top: 112px; }
-        [id^="pub-thumb-"] { display: none; }
+      @media (min-width: 1024px) and (min-height: 740px) {
+        #publications-track { height: calc(100svh - 48px + 4 * 45svh); }
+        #publications-stage { position: sticky; top: 48px; height: calc(100svh - 48px); }
+        #research-plate { display: flex; }
+      }
+      img[data-tone] { transition: filter 400ms ease, opacity 400ms ease; }
+      img[data-tone="grey"] { filter: grayscale(1); opacity: 0.55; }
+      #publication-list .astryx-text,
+      #publication-list a { transition: color 300ms ease; }
+      @media (prefers-reduced-motion: reduce) {
+        img[data-tone],
+        #publication-list .astryx-text,
+        #publication-list a { transition: none; }
       }
     </style>
 

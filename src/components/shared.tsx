@@ -23,7 +23,7 @@ export function Rich({segments}: {segments: Segment[]}) {
 }
 
 /** Author list with the site owner's name emphasised. */
-export function Authors({authors}: {authors: string}) {
+export function Authors({authors, isMuted = false}: {authors: string; isMuted?: boolean}) {
   const parts = authors.split(PERSON.name);
   return (
     <Text type="supporting" color="secondary">
@@ -31,7 +31,7 @@ export function Authors({authors}: {authors: string}) {
         <Text key={i} type="inherit" color="inherit">
           {part}
           {i < parts.length - 1 && (
-            <Text type="inherit" color="primary" weight="semibold">
+            <Text type="inherit" color={isMuted ? 'inherit' : 'primary'} weight="semibold">
               {PERSON.name}
             </Text>
           )}

@@ -168,3 +168,25 @@ export function useFollowedItem(listId: string, isEnabled: boolean) {
 }
 
 export {prefersReducedMotion};
+
+/**
+ * For a pinned stage inside a taller track: which of `count` steps the reader
+ * has scrolled to. The stage holds still while the track scrolls past, and
+ * each step gets an equal share of that distance.
+ */
+export function usePinnedStep(trackId: string, stageId: string, count: number, isEnabled: boolean) {
+  const [step, setStep] = useState(0);
+  useEffect(() => {
+    const track = document.getElementById(trackId);
+    const stage = document.getElementById(stageId);
+    if (!track || !stage || !isEnabled) return;
+    return onScrollFrame(() => {
+      const pinnedAt = stage.getBoundingClientRect().top;
+      const travel = Math.max(1, track.offsetHeight - stage.offsetHeight);
+      const progress = clamp((pinnedAt - track.getBoundingClientRect().top) / travel);
+      const next = Math.min(count - 1, Math.floor(progress * count));
+      setStep(current => (current === next ? current : next));
+    });
+  }, [trackId, stageId, count, isEnabled]);
+  return step;
+}

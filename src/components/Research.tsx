@@ -15,7 +15,7 @@ import {
   type Publication,
 } from '../data/site';
 import {Authors, Rich, SectionTitle} from './shared';
-import {prefersReducedMotion, useFollowedItem} from './scroll';
+import {prefersReducedMotion, useFollowedItem, usePinnedStep} from './scroll';
 
 // Structural widths: the reference number, the small publication picture and
 // the date column of the news list.
@@ -26,18 +26,24 @@ const DATE_WIDTH = 104;
 const NEWS_TEXT_WIDTH = 'min(100%, 720px)';
 
 // Responsive contract for Selected publications (wired in layouts/Base.astro):
-//   >=1024  list | pinned plate. The plate follows the paper being read and
-//           the small thumbnails hide.
-//   <1024   list only, each paper with its own thumbnail.
-const PLATE_QUERY = '(min-width: 1024px)';
+//   >=1024 wide and >=740 tall: the section pins below the header and the
+//           page scrolls through the papers one at a time. The current paper
+//           is in full ink with its picture in colour, the others are grey,
+//           and a large plate beside the list shows the current paper's organ.
+//   otherwise: a plain list; the paper nearest the reading line is the
+//           current one, with the same grey and colour treatment.
+const PIN_QUERY = '(min-width: 1024px) and (min-height: 740px)';
 const PLATE_WIDTH = 'clamp(300px, 30vw, 400px)';
+const TRACK_ID = 'publications-track';
+const STAGE_ID = 'publications-stage';
 const LIST_ID = 'publication-list';
 const PLATE_IMAGE_ID = 'plate-image';
 
 function Reference({pub, index, isActive}: {pub: Publication; index: number; isActive: boolean}) {
   const base = `/images/projects/${pub.image.name}`;
+  const tone = isActive ? 'primary' : 'secondary';
   return (
-    <HStack as="li" gap={4} vAlign="start">
+    <HStack as="li" gap={4} vAlign="start" aria-current={isActive ? 'true' : undefined}>
       <StackItem>
         <VStack width={REF_NUMBER_WIDTH} paddingBlockStart={0.5}>
           <Text color={isActive ? 'accent' : 'secondary'} weight={isActive ? 'semibold' : 'normal'} hasTabularNumbers>
@@ -47,12 +53,12 @@ function Reference({pub, index, isActive}: {pub: Publication; index: number; isA
       </StackItem>
       <StackItem size="fill">
         <VStack gap={1.5}>
-          <Text type="large" color="primary" textWrap="pretty">
+          <Text type="large" color={tone} textWrap="pretty">
             {pub.title}
           </Text>
-          <Authors authors={pub.authors} />
+          <Authors authors={pub.authors} isMuted={!isActive} />
           <HStack gap={4} wrap="wrap" vAlign="center">
-            <Text type="supporting" color="primary" hasTabularNumbers>
+            <Text type="supporting" color={tone} hasTabularNumbers>
               <Text type="inherit" weight="semibold">
                 {pub.venue}
               </Text>
@@ -60,7 +66,13 @@ function Reference({pub, index, isActive}: {pub: Publication; index: number; isA
               {pub.year}
             </Text>
             {pub.links.map(link => (
-              <Link key={link.label} href={link.href} isExternalLink weight="medium" type="supporting">
+              <Link
+                key={link.label}
+                href={link.href}
+                isExternalLink
+                weight="medium"
+                type="supporting"
+                color={isActive ? 'accent' : 'secondary'}>
                 {link.label}
               </Link>
             ))}
@@ -68,7 +80,7 @@ function Reference({pub, index, isActive}: {pub: Publication; index: number; isA
         </VStack>
       </StackItem>
       <StackItem>
-        <VStack width={THUMB_WIDTH} id={`pub-thumb-${index + 1}`}>
+        <VStack width={THUMB_WIDTH}>
           <AspectRatio ratio={1} fit="cover">
             <img
               src={`${base}-320.webp`}
@@ -77,6 +89,7 @@ function Reference({pub, index, isActive}: {pub: Publication; index: number; isA
               height={320}
               loading="lazy"
               decoding="async"
+              data-tone={isActive ? 'colour' : 'grey'}
             />
           </AspectRatio>
         </VStack>
@@ -131,7 +144,7 @@ function Plate({index}: {index: number}) {
         />
       </AspectRatio>
       <figcaption>
-        <Text type="supporting" color="secondary" aria-live="polite">
+        <Text type="supporting" color="secondary">
           <Text type="inherit" color="primary" weight="semibold">
             Fig. 2
           </Text>
@@ -147,8 +160,10 @@ function Plate({index}: {index: number}) {
 }
 
 export function Research() {
-  const isWide = useMediaQuery(PLATE_QUERY);
-  const followed = useFollowedItem(LIST_ID, isWide);
+  const isPinned = useMediaQuery(PIN_QUERY);
+  const step = usePinnedStep(TRACK_ID, STAGE_ID, PUBLICATIONS.length, isPinned);
+  const followed = useFollowedItem(LIST_ID, !isPinned);
+  const current = isPinned ? step : followed;
   return (
     <VStack gap={10}>
       <SectionTitle
@@ -175,23 +190,25 @@ export function Research() {
         ))}
       </Grid>
 
-      <VStack gap={6}>
-        <HStack gap={3} hAlign="between" vAlign="end" wrap="wrap">
-          <Heading level={3}>Selected publications</Heading>
-          <Link href={LINKS.scholar} isExternalLink weight="medium" type="supporting">
-            Full list on Google Scholar
-          </Link>
-        </HStack>
-        <HStack gap={10} vAlign="start">
-          <StackItem size="fill">
-            <VStack as="ol" id={LIST_ID} gap={8} maxWidth={760} paddingBlockEnd={10} aria-label="Selected publications">
-              {PUBLICATIONS.map((pub, i) => (
-                <Reference key={pub.title} pub={pub} index={i} isActive={isWide && i === followed} />
-              ))}
-            </VStack>
-          </StackItem>
-          <Plate index={followed} />
-        </HStack>
+      <VStack id={TRACK_ID}>
+        <VStack id={STAGE_ID} gap={5} vAlign="center">
+          <HStack gap={3} hAlign="between" vAlign="end" wrap="wrap">
+            <Heading level={3}>Selected publications</Heading>
+            <Link href={LINKS.scholar} isExternalLink weight="medium" type="supporting">
+              Full list on Google Scholar
+            </Link>
+          </HStack>
+          <HStack gap={10} vAlign="center">
+            <StackItem size="fill">
+              <VStack as="ol" id={LIST_ID} gap={5} maxWidth={760} aria-label="Selected publications">
+                {PUBLICATIONS.map((pub, i) => (
+                  <Reference key={pub.title} pub={pub} index={i} isActive={i === current} />
+                ))}
+              </VStack>
+            </StackItem>
+            <Plate index={current} />
+          </HStack>
+        </VStack>
       </VStack>
     </VStack>
   );
