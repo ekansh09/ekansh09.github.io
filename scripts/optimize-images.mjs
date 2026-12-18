@@ -71,12 +71,12 @@ const photo = await sharp(portrait)
 
 const text = `
 <svg width="${W}" height="${H}" xmlns="http://www.w3.org/2000/svg">
-  <rect width="${W}" height="${H}" fill="#f7f6f2"/>
-  <rect x="0" y="0" width="14" height="${H}" fill="#3b3a9e"/>
+  <rect width="${W}" height="${H}" fill="#ffffff"/>
+  <rect x="0" y="0" width="14" height="${H}" fill="#1f4b99"/>
   <text x="80" y="200" font-family="Georgia, 'Times New Roman', serif" font-size="68" fill="#1b1b1f">Ekansh Chauhan</text>
-  <text x="80" y="262" font-family="Helvetica, Arial, sans-serif" font-size="30" fill="#3b3a9e" font-weight="600">AI Engineer &amp; Cancer Researcher</text>
-  <text x="80" y="350" font-family="Helvetica, Arial, sans-serif" font-size="25" fill="#4a4a52">Computational pathology · Spatial transcriptomics</text>
-  <text x="80" y="390" font-family="Helvetica, Arial, sans-serif" font-size="25" fill="#4a4a52">Multimodal ML · LLMs and AI agents</text>
+  <text x="80" y="262" font-family="Helvetica, Arial, sans-serif" font-size="30" fill="#1f4b99" font-weight="600">AI Engineer &amp; Researcher</text>
+  <text x="80" y="350" font-family="Helvetica, Arial, sans-serif" font-size="25" fill="#4a4a52">LLMs and AI agents · Computer vision</text>
+  <text x="80" y="390" font-family="Helvetica, Arial, sans-serif" font-size="25" fill="#4a4a52">Multimodal ML · Computational pathology</text>
   <text x="80" y="530" font-family="Helvetica, Arial, sans-serif" font-size="22" fill="#6b6b73">CRUK Scotland Institute · University of Glasgow</text>
 </svg>`;
 

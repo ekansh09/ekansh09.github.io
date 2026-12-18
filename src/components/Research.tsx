@@ -16,7 +16,8 @@ import {
   type Publication,
 } from '../data/site';
 import {Authors, Rich, SectionTitle} from './shared';
-import {prefersReducedMotion, useFollowedItem, usePinnedStep, useWheelSteps} from './scroll';
+import {prefersReducedMotion, useFollowedItem, usePinnedStep} from './scroll';
+import {usePinnedGlide} from './smoothScroll';
 
 // Structural widths: the reference number, the small publication picture and
 // the date column of the news list.
@@ -196,14 +197,14 @@ function PlainWords({index}: {index: number}) {
 export function Research() {
   const isPinned = useMediaQuery(PIN_QUERY);
   const step = usePinnedStep(TRACK_ID, STAGE_ID, PUBLICATIONS.length, isPinned);
-  useWheelSteps(TRACK_ID, STAGE_ID, PUBLICATIONS.length, isPinned);
+  usePinnedGlide(TRACK_ID, STAGE_ID, PUBLICATIONS.length, isPinned);
   const followed = useFollowedItem(LIST_ID, !isPinned);
   const current = isPinned ? step : followed;
   return (
     <VStack gap={10}>
       <SectionTitle
         id="research"
-        number={2}
+        number={3}
         title="Research"
         lead="My work sits where pathology images, spatial gene expression and machine learning meet: models that see what a pathologist sees, and measure what they cannot."
       />
@@ -213,7 +214,7 @@ export function Research() {
           <VStack key={theme.title} gap={2}>
             <Heading level={3} textWrap="balance">
               <Text type="inherit" color="accent" hasTabularNumbers>
-                2.{i + 1}
+                3.{i + 1}
               </Text>
               {'\u2002'}
               {theme.title}
@@ -257,7 +258,7 @@ export function Research() {
 export function News() {
   return (
     <VStack gap={8}>
-      <SectionTitle id="news" number={3} title="News" />
+      <SectionTitle id="news" number={4} title="News" />
       <VStack as="ol" gap={5} aria-label="Recent news">
         {NEWS.map(item => (
           <HStack as="li" key={item.date + item.kind} gap={2} vAlign="start" wrap="wrap">

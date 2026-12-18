@@ -3,7 +3,7 @@
 
 export const PERSON = {
   name: 'Ekansh Chauhan',
-  identity: 'AI Engineer & Cancer Researcher',
+  identity: 'AI Engineer & Researcher',
   location: 'Glasgow, United Kingdom',
   email: '3068652c@student.gla.ac.uk',
   resume: '/assets/ekansh_resume.pdf',
@@ -21,21 +21,21 @@ export const LINKS = {
 } as const;
 
 export const SEO = {
-  title: 'Ekansh Chauhan | AI Engineer & Cancer Researcher',
+  title: 'Ekansh Chauhan | AI Engineer & Researcher',
   description:
-    'AI engineer and cancer researcher at CRUK Scotland Institute and the University of Glasgow. Computational pathology, spatial transcriptomics, multimodal machine learning, LLMs and AI agents, and selected AI consulting.',
+    'AI engineer and researcher at CRUK Scotland Institute and the University of Glasgow. LLMs and AI agents, computer vision, multimodal machine learning and computational pathology, and selected AI consulting.',
   url: 'https://ekansh09.github.io/',
   image: 'https://ekansh09.github.io/images/social/og-cover.jpg',
 } as const;
 
 export const EXPERTISE = [
-  'Computational pathology',
-  'Spatial transcriptomics',
-  'Multimodal machine learning',
-  'Deep learning',
-  'Computer vision',
   'LLMs and AI agents',
   'Applied AI engineering',
+  'Deep learning',
+  'Computer vision',
+  'Multimodal machine learning',
+  'Computational pathology',
+  'Spatial transcriptomics',
   'AI consulting',
 ] as const;
 
@@ -47,7 +47,7 @@ export const HERO = {
     {mark: '2', name: 'University of Glasgow'},
   ],
   abstract:
-    'I am a PhD researcher at the Cancer Research UK Scotland Institute and the University of Glasgow, building methods that combine spatial transcriptomics and histopathology images. Alongside research, I help teams design and ship machine learning, computer vision and LLM systems.',
+    'I build AI systems, from LLM agents to computer vision and multimodal deep learning, and put them to work on cancer as a research fellow and PhD researcher at the Cancer Research UK Scotland Institute and the University of Glasgow. Alongside research, I help teams design and ship machine learning, computer vision and LLM systems.',
 } as const;
 
 // The label on the portrait cycles through these, carried over from the
@@ -55,8 +55,8 @@ export const HERO = {
 export const ROLES = [
   {article: 'an', text: 'AI engineer'},
   {article: 'an', text: 'LLM engineer'},
+  {article: 'an', text: 'AI researcher'},
   {article: 'an', text: 'ML consultant'},
-  {article: 'a', text: 'cancer researcher'},
   {article: 'a', text: 'freelancer'},
 ] as const;
 
@@ -74,13 +74,14 @@ export const ROUTES = [
     href: '#research',
   },
   {
-    who: 'Hiring or recruiting',
-    what: 'Education, experience and the full résumé',
-    href: '#background',
+    who: 'Hiring an AI engineer',
+    what: 'Systems I have built, then experience and résumé',
+    href: '#engineering',
   },
 ] as const;
 
 export const HIGHLIGHTS = [
+  'Built a self-hosted AI agent that cut a research task from about 2.5 weeks to 11 minutes',
   'Co-author of a 2026 Nature study on colorectal cancer therapy resistance',
   'Poster prize at ESSB 2026, the European Society for Spatial Biology conference',
   'Winner of the AI-First Startup Hackathon, University of Glasgow, 2026',
@@ -92,7 +93,10 @@ export type Segment = string | {text: string; href: string};
 
 export const ABOUT: Segment[][] = [
   [
-    'I am pursuing a PhD in Cancer Sciences (AI) at the ',
+    'I am an AI engineer and researcher. I build systems that do real work: LLM agents that carry out research tasks from start to finish, computer vision that runs on small devices, and deep learning for medical images billions of pixels in size.',
+  ],
+  [
+    'My PhD in Cancer Sciences (AI) is at the ',
     {text: 'Cancer Research UK (CRUK) Scotland Institute', href: 'https://www.crukscotlandinstitute.ac.uk/'},
     ' and the ',
     {text: 'University of Glasgow', href: 'https://www.gla.ac.uk/'},
@@ -103,7 +107,7 @@ export const ABOUT: Segment[][] = [
     },
     ' and ',
     {text: 'Prof. Kevin Blyth', href: 'https://www.gla.ac.uk/schools/cancersciences/staff/kevinblyth/'},
-    '. My research studies cell interactions in the tumour microenvironment, developing deep learning methods that combine spatial transcriptomics with histopathology images. I am part of ',
+    '. It studies cell interactions in the tumour microenvironment, developing deep learning methods that combine spatial transcriptomics with histopathology images. I am part of ',
     {text: 'PREDICT-Meso', href: 'https://www.predictmeso.com/'},
     ', a European consortium studying the early stages of mesothelioma.',
   ],
@@ -434,6 +438,64 @@ export const CONSULTING = {
   ],
 } as const;
 
+// Systems built and shipped, from the résumé. Each leads with its outcome.
+export type Build = {
+  title: string;
+  where: string;
+  when: string;
+  outcome: {value: string; label: string};
+  body: string;
+  stack: string;
+  links?: {label: string; href: string}[];
+};
+
+export const ENGINEERING: {lead: string; builds: Build[]; stack: {label: string; items: string}[]} = {
+  lead: 'Systems I have built and shipped, from LLM agents on a research cluster to computer vision on a Raspberry Pi.',
+  builds: [
+    {
+      title: 'Self-hosted biomedical AI agent',
+      where: 'Cancer Research UK Scotland Institute',
+      when: '2026',
+      outcome: {value: '11 minutes', label: 'for a representative research task that took about 2.5 weeks without it'},
+      body: 'A multi-user AI agent on the institute’s own computing cluster. It connects language models to Python, R, bioinformatics tools and scientific databases, and takes a task from reading the literature through data analysis and running code to proposing hypotheses. Each agent’s code runs in its own sandbox, behind a reverse proxy, with every step traced.',
+      stack: 'LLM agents · Apptainer · Bubblewrap · Langfuse · HPC',
+    },
+    {
+      title: 'Lightweight medical question answering',
+      where: 'Megathon ’24, Hyderabad',
+      when: '2024',
+      outcome: {value: '13.5 → 2.5 GB', label: 'model size after distillation and quantisation'},
+      body: 'A medical question-answering system with retrieval, made small enough to run on edge devices.',
+      stack: 'LangChain · FAISS · distillation · quantisation',
+      links: [{label: 'Code', href: 'https://github.com/ekansh09/Smart-Lightweight-Medical-Query-System'}],
+    },
+    {
+      title: 'Computer vision on small devices',
+      where: 'Game Theory, Bangalore',
+      when: '2023–24',
+      outcome: {value: 'Real time', label: 'footfall tracking on a Raspberry Pi 5 and a Jetson Nano'},
+      body: 'People counting deployed on low-power devices, optimised for inference with TensorRT, and a cloud system that tracks a badminton shuttlecock in 3D from several cameras.',
+      stack: 'YOLOv8 · TensorRT · multi-camera triangulation',
+    },
+    {
+      title: 'Deep learning for gigapixel pathology slides',
+      where: 'CVIT, IIIT Hyderabad',
+      when: '2021–24',
+      outcome: {value: '83.52% F1', label: 'on breast cancer subtyping, 5.35% above benchmarks'},
+      body: 'Interpretable pipelines for whole-slide images, each billions of pixels, and a curated data lake of slides from 7+ cancer types, including brain, lung and oral cancers.',
+      stack: 'PyTorch · multiple-instance learning · whole-slide imaging',
+    },
+  ],
+  stack: [
+    {label: 'LLMs and agents', items: 'RAG, MCP, AI agents, LangChain, FAISS, LLM evaluation'},
+    {label: 'Machine learning', items: 'PyTorch, Transformers, computer vision, multimodal learning'},
+    {label: 'Model serving', items: 'vLLM, Ollama, Hugging Face, TensorRT'},
+    {label: 'Backend and data', items: 'FastAPI, REST APIs, PostgreSQL, Redis, MinIO'},
+    {label: 'Infrastructure and MLOps', items: 'Docker, Bubblewrap, Nginx, MLflow, Langfuse, Slurm, HPC, Git, CI/CD'},
+    {label: 'Languages', items: 'Python, Java, SQL'},
+  ],
+};
+
 export type TimelineEntry = {
   org: string;
   role: string;
@@ -447,13 +509,15 @@ export const EDUCATION: TimelineEntry[] = [
     org: 'CRUK Scotland Institute & University of Glasgow',
     role: 'PhD, Cancer Sciences (AI)',
     period: 'Nov 2024 – present',
+    detail: 'Funded by a Cancer Research UK Core Fellowship',
     logo: {src: '/images/affiliations/cruk.webp', alt: 'CRUK Scotland Institute'},
   },
   {
     org: 'IIIT Hyderabad',
     role: 'MS by Research, Computer Science (AI) · CGPA 9.17',
     period: 'Jan 2022 – Dec 2024',
-    detail: 'Thesis: Deep Learning for Cancer Subtype Classification from Histopathology Images',
+    detail:
+      'Thesis: Deep Learning for Cancer Subtype Classification from Histopathology Images. Funded by a Department of Science and Technology (Government of India) fellowship',
     logo: {src: '/images/affiliations/iiit-logo.webp', alt: 'IIIT Hyderabad'},
   },
   {
@@ -466,20 +530,32 @@ export const EDUCATION: TimelineEntry[] = [
 
 export const EXPERIENCE: TimelineEntry[] = [
   {
-    org: 'iHub-Data, Hyderabad',
-    role: 'Research Fellow, Healthcare & AI',
-    period: 'May 2021 – May 2022',
-    logo: {src: '/images/affiliations/ihub_data.webp', alt: 'iHub-Data'},
+    org: 'CRUK Scotland Institute, Glasgow',
+    role: 'Research Fellow, Computational Biology',
+    period: 'Nov 2024 – present',
+    detail:
+      'Multimodal deep learning that links single-cell gene expression with tissue images, validated on pan-cancer 10x Xenium data. Built the institute’s self-hosted AI agent.',
+    logo: {src: '/images/affiliations/cruk.webp', alt: 'CRUK Scotland Institute'},
+  },
+  {
+    org: 'CVIT, IIIT Hyderabad',
+    role: 'Research Fellow, Cancer Diagnostics',
+    period: 'May 2021 – Oct 2024',
+    detail:
+      'Interpretable deep learning for gigapixel pathology slides, and a data lake spanning 7+ cancer types. 83.52% F1 on breast cancer subtyping.',
+    logo: {src: '/images/affiliations/iiit-logo.webp', alt: 'IIIT Hyderabad'},
   },
   {
     org: 'Game Theory, Bangalore',
-    role: 'Intern, Computer Vision',
-    period: 'May 2021 – May 2022',
+    role: 'Computer Vision Intern',
+    period: 'Dec 2023 – Feb 2024',
+    detail:
+      'Real-time footfall tracking on Raspberry Pi 5 and Jetson Nano with TensorRT, and cloud 3D shuttlecock tracking with YOLOv8 and multi-camera triangulation.',
     logo: {src: '/images/affiliations/game_theory.webp', alt: 'Game Theory'},
   },
   {
     org: 'IIIT Hyderabad',
-    role: 'Teaching Assistant, NLP, Cognitive Science & AI',
+    role: 'Teaching Assistant, Advanced NLP and Cognitive Science',
     period: '2022 – 2024',
     logo: {src: '/images/affiliations/iiit-logo.webp', alt: 'IIIT Hyderabad'},
   },
@@ -504,7 +580,7 @@ export const EXPERIENCE: TimelineEntry[] = [
 ];
 
 export const QUICK_FACTS = [
-  {label: 'Now', value: 'PhD, Cancer Sciences (AI) · CRUK Scotland Institute'},
+  {label: 'Now', value: 'Research fellow and PhD (AI) · CRUK Scotland Institute'},
   {label: 'Before', value: 'MS by Research (AI) · IIIT Hyderabad'},
   {label: 'Open to', value: 'Collaborations, consulting and speaking'},
 ] as const;
@@ -529,6 +605,7 @@ export const WEB3FORMS_KEY = '49cf9cbe-505b-4d50-93ee-504200751b08';
 
 export const NAV = [
   {id: 'about', label: 'About'},
+  {id: 'engineering', label: 'Engineering'},
   {id: 'research', label: 'Research'},
   {id: 'news', label: 'News'},
   {id: 'consulting', label: 'Consulting'},

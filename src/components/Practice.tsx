@@ -37,7 +37,7 @@ type OpenContact = (topic?: string) => void;
 export function Consulting({onContact}: {onContact: OpenContact}) {
   return (
     <VStack gap={8}>
-      <SectionTitle id="consulting" number={4} title="Consulting" lead={CONSULTING.intro} />
+      <SectionTitle id="consulting" number={5} title="Consulting" lead={CONSULTING.intro} />
       <Grid columns={{minWidth: 300, max: 2, repeat: 'fit'}} columnGap={10} rowGap={6}>
         {CONSULTING.services.map(service => (
           <VStack key={service.title} gap={1}>
@@ -96,7 +96,7 @@ export function Background() {
     <VStack gap={8}>
       <SectionTitle
         id="background"
-        number={5}
+        number={6}
         title="Background"
         action={
           <Link href={PERSON.resume} target="_blank" rel="noopener" weight="medium">

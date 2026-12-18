@@ -68,11 +68,20 @@ const personLd = {
     <!-- Fonts are self-hosted through the portfolio theme (src/themes/portfolio). -->
     <link rel="preload" as="font" type="font/woff2" href={bodyFont} crossorigin />
     <link rel="preload" as="font" type="font/woff2" href={headingFont} crossorigin />
-    <!-- In-page links glide unless the reader asks for less motion. -->
+    <!-- In-page links glide unless the reader asks for less motion. Once the
+         smooth scroll (components/smoothScroll.ts) takes over it adds the
+         lenis class, and the browser's own smoothing must step aside or the
+         two fight frame by frame. The other rules are Lenis's own stylesheet,
+         set here because the page imports no CSS. -->
     <style is:global>
       @media (prefers-reduced-motion: no-preference) {
         html { scroll-behavior: smooth; }
       }
+      html.lenis { scroll-behavior: auto; }
+      html.lenis, html.lenis body { height: auto; }
+      .lenis:not(.lenis-autoToggle).lenis-stopped { overflow: clip; }
+      .lenis [data-lenis-prevent] { overscroll-behavior: contain; }
+      .lenis.lenis-smooth iframe { pointer-events: none; }
       /* The header's copy of the headline appears only once the masthead
          headline has scrolled away (components/scroll.ts), and only where the
          header has room for a second line. */

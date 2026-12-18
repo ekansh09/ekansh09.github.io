@@ -18,9 +18,11 @@ import {themes, defaultThemeSlug} from '../astryx-themes';
 import {NAV, PERSON} from '../data/site';
 import {About, HEADER_IDENTITY_ID, Hero} from './Intro';
 import {News, Research} from './Research';
+import {Engineering} from './Engineering';
 import {Background, Consulting, SiteFooter} from './Practice';
 import {ContactDialog} from './ContactDialog';
 import {useActiveSection} from './useActiveSection';
+import {useSmoothScroll} from './smoothScroll';
 
 const SECTION_IDS = NAV.map(item => item.id);
 
@@ -63,6 +65,7 @@ export default function Portfolio() {
   const [contact, setContact] = useState<{key: number; topic: string | null} | null>(null);
   const [contactOpen, setContactOpen] = useState(false);
   const active = useActiveSection(SECTION_IDS);
+  useSmoothScroll();
 
   // A menu link changes the hash; close the drawer when it does, so the
   // reader lands on the section rather than behind the menu.
@@ -164,6 +167,7 @@ export default function Portfolio() {
               <VStack gap={10} paddingBlockEnd={8}>
                 <Hero onContact={openContact} />
                 <About onContact={openContact} />
+                <Engineering />
                 <Research />
                 <News />
                 <Consulting onContact={openContact} />
