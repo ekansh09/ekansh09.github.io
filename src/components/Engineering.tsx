@@ -75,6 +75,9 @@ export function Engineering() {
             </HStack>
           ))}
         </VStack>
+        <Text color="secondary" textWrap="pretty">
+          {ENGINEERING.stackNote}
+        </Text>
       </VStack>
     </VStack>
   );

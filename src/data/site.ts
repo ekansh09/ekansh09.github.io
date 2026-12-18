@@ -3,7 +3,7 @@
 
 export const PERSON = {
   name: 'Ekansh Chauhan',
-  identity: 'AI Engineer & Researcher',
+  identity: 'AI Engineer & Cancer Researcher',
   location: 'Glasgow, United Kingdom',
   email: '3068652c@student.gla.ac.uk',
   resume: '/assets/ekansh_resume.pdf',
@@ -21,15 +21,16 @@ export const LINKS = {
 } as const;
 
 export const SEO = {
-  title: 'Ekansh Chauhan | AI Engineer & Researcher',
+  title: 'Ekansh Chauhan | AI Engineer & Cancer Researcher',
   description:
-    'AI engineer and researcher at CRUK Scotland Institute and the University of Glasgow. LLMs and AI agents, computer vision, multimodal machine learning and computational pathology, and selected AI consulting.',
+    'AI engineer and cancer researcher at CRUK Scotland Institute and the University of Glasgow. LLM agents, foundation models, computer vision, spatial transcriptomics and computational pathology, and selected AI consulting.',
   url: 'https://ekansh09.github.io/',
   image: 'https://ekansh09.github.io/images/social/og-cover.jpg',
 } as const;
 
 export const EXPERTISE = [
   'LLMs and AI agents',
+  'Foundation models',
   'Applied AI engineering',
   'Deep learning',
   'Computer vision',
@@ -47,7 +48,7 @@ export const HERO = {
     {mark: '2', name: 'University of Glasgow'},
   ],
   abstract:
-    'I build AI systems, from LLM agents to computer vision and multimodal deep learning, and put them to work on cancer as a research fellow and PhD researcher at the Cancer Research UK Scotland Institute and the University of Glasgow. Alongside research, I help teams design and ship machine learning, computer vision and LLM systems.',
+    'I am an AI engineer and a PhD researcher at the Cancer Research UK Scotland Institute and the University of Glasgow. I work on LLM agents and foundation models, and my PhD develops deep learning methods that read tumour tissue images together with spatial gene expression. Alongside research, I am glad to help teams design and ship machine learning, computer vision and LLM systems.',
 } as const;
 
 // The label on the portrait cycles through these, carried over from the
@@ -55,8 +56,8 @@ export const HERO = {
 export const ROLES = [
   {article: 'an', text: 'AI engineer'},
   {article: 'an', text: 'LLM engineer'},
-  {article: 'an', text: 'AI researcher'},
   {article: 'an', text: 'ML consultant'},
+  {article: 'a', text: 'cancer researcher'},
   {article: 'a', text: 'freelancer'},
 ] as const;
 
@@ -73,11 +74,6 @@ export const ROUTES = [
     what: 'Research themes and papers, including Nature 2026',
     href: '#research',
   },
-  {
-    who: 'Hiring an AI engineer',
-    what: 'Systems I have built, then experience and résumé',
-    href: '#engineering',
-  },
 ] as const;
 
 export const HIGHLIGHTS = [
@@ -93,7 +89,7 @@ export type Segment = string | {text: string; href: string};
 
 export const ABOUT: Segment[][] = [
   [
-    'I am an AI engineer and researcher. I build systems that do real work: LLM agents that carry out research tasks from start to finish, computer vision that runs on small devices, and deep learning for medical images billions of pixels in size.',
+    'I am an AI engineer, and I enjoy building things that are useful to the people who rely on them: LLM agents that help with research, foundation models, computer vision that runs on small devices, and deep learning for medical images billions of pixels in size.',
   ],
   [
     'My PhD in Cancer Sciences (AI) is at the ',
@@ -449,8 +445,13 @@ export type Build = {
   links?: {label: string; href: string}[];
 };
 
-export const ENGINEERING: {lead: string; builds: Build[]; stack: {label: string; items: string}[]} = {
-  lead: 'Systems I have built and shipped, from LLM agents on a research cluster to computer vision on a Raspberry Pi.',
+export const ENGINEERING: {
+  lead: string;
+  builds: Build[];
+  stack: {label: string; items: string}[];
+  stackNote: string;
+} = {
+  lead: 'A few things I have built so far, from LLM agents on a research cluster to models for tissue images and computer vision on a Raspberry Pi.',
   builds: [
     {
       title: 'Self-hosted biomedical AI agent',
@@ -459,6 +460,14 @@ export const ENGINEERING: {lead: string; builds: Build[]; stack: {label: string;
       outcome: {value: '11 minutes', label: 'for a representative research task that took about 2.5 weeks without it'},
       body: 'A multi-user AI agent on the institute’s own computing cluster. It connects language models to Python, R, bioinformatics tools and scientific databases, and takes a task from reading the literature through data analysis and running code to proposing hypotheses. Each agent’s code runs in its own sandbox, behind a reverse proxy, with every step traced.',
       stack: 'LLM agents · Apptainer · Bubblewrap · Langfuse · HPC',
+    },
+    {
+      title: 'Linking gene expression with tissue images',
+      where: 'PhD, Cancer Research UK Scotland Institute',
+      when: '2024–present',
+      outcome: {value: 'Pan-cancer', label: 'validated on 10x Xenium spatial data from several cancer types'},
+      body: 'My PhD work: a multimodal framework that pairs deep learning with sparse canonical correlation analysis, to connect the genes each cell is using with how the tissue around it looks under the microscope. It found statistically significant links between gene expression and tissue structure.',
+      stack: 'PyTorch · sparse CCA · spatial transcriptomics · histopathology',
     },
     {
       title: 'Lightweight medical question answering',
@@ -488,12 +497,13 @@ export const ENGINEERING: {lead: string; builds: Build[]; stack: {label: string;
   ],
   stack: [
     {label: 'LLMs and agents', items: 'RAG, MCP, AI agents, LangChain, FAISS, LLM evaluation'},
-    {label: 'Machine learning', items: 'PyTorch, Transformers, computer vision, multimodal learning'},
+    {label: 'Machine learning', items: 'PyTorch, Transformers, foundation models, computer vision, multimodal learning'},
     {label: 'Model serving', items: 'vLLM, Ollama, Hugging Face, TensorRT'},
     {label: 'Backend and data', items: 'FastAPI, REST APIs, PostgreSQL, Redis, MinIO'},
     {label: 'Infrastructure and MLOps', items: 'Docker, Bubblewrap, Nginx, MLflow, Langfuse, Slurm, HPC, Git, CI/CD'},
     {label: 'Languages', items: 'Python, Java, SQL'},
   ],
+  stackNote: 'And a good deal more picked up along the way. I am always keen to learn something new.',
 };
 
 export type TimelineEntry = {
