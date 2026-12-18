@@ -170,23 +170,27 @@ export function useFollowedItem(listId: string, isEnabled: boolean) {
 export {prefersReducedMotion};
 
 /**
- * For a pinned stage followed by spacer steps inside its track: which step the
- * reader is on. The stage holds still while the spacers scroll past; each
- * spacer is one step's worth of scrolling.
+ * For a panel that stays in view (position: sticky) beside a list: which item
+ * it should show. While the panel holds still and the list scrolls past, the
+ * items take equal turns in order, so each one gets its moment with the whole
+ * panel on screen. Before the panel starts holding still it shows the first
+ * item; once it starts to leave, the last.
  */
-export function usePinnedStep(trackId: string, stageId: string, count: number, isEnabled: boolean) {
+export function usePanelStep(panelId: string, count: number, isEnabled: boolean) {
   const [step, setStep] = useState(0);
   useEffect(() => {
-    const track = document.getElementById(trackId);
-    const stage = document.getElementById(stageId);
-    if (!track || !stage || !isEnabled) return;
-    const spacer = stage.nextElementSibling as HTMLElement | null;
+    const panel = document.getElementById(panelId);
+    const container = panel?.parentElement;
+    if (!panel || !container || !isEnabled) return;
     return onScrollFrame(() => {
-      const stepLength = Math.max(1, spacer?.offsetHeight ?? stage.offsetHeight);
-      const scrolled = stage.getBoundingClientRect().top - track.getBoundingClientRect().top;
-      const next = Math.min(count - 1, Math.max(0, Math.round(scrolled / stepLength)));
+      const box = container.getBoundingClientRect();
+      const stickyTop = parseFloat(getComputedStyle(panel).top) || 0;
+      // How far the panel can travel while holding still.
+      const travel = Math.max(1, box.height - panel.offsetHeight);
+      const progress = clamp((stickyTop - box.top) / travel);
+      const next = Math.min(count - 1, Math.floor(progress * count));
       setStep(current => (current === next ? current : next));
     });
-  }, [trackId, stageId, count, isEnabled]);
+  }, [panelId, count, isEnabled]);
   return step;
 }

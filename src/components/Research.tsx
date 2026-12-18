@@ -16,8 +16,7 @@ import {
   type Publication,
 } from '../data/site';
 import {Authors, Rich, SectionTitle} from './shared';
-import {prefersReducedMotion, useFollowedItem, usePinnedStep} from './scroll';
-import {usePinnedGlide} from './smoothScroll';
+import {prefersReducedMotion, useFollowedItem, usePanelStep} from './scroll';
 
 // Structural widths: the reference number, the small publication picture and
 // the date column of the news list.
@@ -28,20 +27,19 @@ const DATE_WIDTH = 104;
 const NEWS_TEXT_WIDTH = 'min(100%, 720px)';
 
 // Responsive contract for Selected publications (wired in layouts/Base.astro):
-//   >=1024 wide and >=740 tall: the section pins below the header and the
-//           page scrolls through the papers one at a time. The current paper
-//           is in full ink with its picture in colour, the others are grey,
-//           and a panel beside the list tells the current paper in plain words.
-//   otherwise: a plain list; the paper nearest the reading line is the
-//           current one, with the same grey and colour treatment, and each
+// the list scrolls with the page. The current paper is in full ink with its
+// picture in colour, the others grey.
+//   >=1024 wide and >=740 tall: a panel beside the list tells the current
+//           paper in plain words and stays in view while the list scrolls;
+//           the papers take equal turns in it as the page moves.
+//   otherwise: the current paper is the one at the reading line, and each
 //           paper's plain-words summary folds open under it.
-const PIN_QUERY = '(min-width: 1024px) and (min-height: 740px)';
+const PANEL_QUERY = '(min-width: 1024px) and (min-height: 740px)';
+const SUMMARY_ID = 'paper-summary';
 const SUMMARY_WIDTH = 'clamp(320px, 32vw, 420px)';
-// Pinned panels on shorter or narrower windows set the fact smaller and closer,
-// so the whole paper stays on screen at 1024×740.
+// On shorter or narrower windows the panel sets the fact smaller and closer,
+// so the whole summary stays on screen at 1024×740.
 const ROOMY_QUERY = '(min-width: 1280px) and (min-height: 860px)';
-const TRACK_ID = 'publications-track';
-const STAGE_ID = 'publications-stage';
 const LIST_ID = 'publication-list';
 
 function Reference({pub, index, isActive}: {pub: Publication; index: number; isActive: boolean}) {
@@ -168,7 +166,7 @@ function PlainWords({index}: {index: number}) {
   }, [index]);
 
   return (
-    <VStack as="aside" id="paper-summary" gap={isRoomy ? 6 : 4} width={SUMMARY_WIDTH} aria-label={`Paper [${index + 1}] in plain words`}>
+    <VStack as="aside" id={SUMMARY_ID} gap={isRoomy ? 6 : 4} width={SUMMARY_WIDTH} aria-label={`Paper [${index + 1}] in plain words`}>
       <Text type="supporting" color="secondary">
         <Text type="inherit" color="primary" weight="semibold">
           In plain words
@@ -195,11 +193,10 @@ function PlainWords({index}: {index: number}) {
 }
 
 export function Research() {
-  const isPinned = useMediaQuery(PIN_QUERY);
-  const step = usePinnedStep(TRACK_ID, STAGE_ID, PUBLICATIONS.length, isPinned);
-  usePinnedGlide(TRACK_ID, STAGE_ID, PUBLICATIONS.length, isPinned);
-  const followed = useFollowedItem(LIST_ID, !isPinned);
-  const current = isPinned ? step : followed;
+  const hasPanel = useMediaQuery(PANEL_QUERY);
+  const panelStep = usePanelStep(SUMMARY_ID, PUBLICATIONS.length, hasPanel);
+  const followed = useFollowedItem(LIST_ID, !hasPanel);
+  const current = hasPanel ? panelStep : followed;
   return (
     <VStack gap={10}>
       <SectionTitle
@@ -226,30 +223,23 @@ export function Research() {
         ))}
       </Grid>
 
-      <VStack id={TRACK_ID}>
-        <VStack id={STAGE_ID} gap={5} vAlign="center">
-          <HStack gap={4} vAlign="end" wrap="wrap">
-            <Heading level={3}>Selected publications</Heading>
-            <Link href={LINKS.scholar} isExternalLink weight="medium" type="supporting">
-              Full list on Google Scholar
-            </Link>
-          </HStack>
-          <HStack gap={10} vAlign="start">
-            <StackItem size="fill">
-              <VStack as="ol" id={LIST_ID} gap={5} maxWidth={760} aria-label="Selected publications">
-                {PUBLICATIONS.map((pub, i) => (
-                  <Reference key={pub.title} pub={pub} index={i} isActive={i === current} />
-                ))}
-              </VStack>
-            </StackItem>
-            <PlainWords index={current} />
-          </HStack>
-        </VStack>
-        {PUBLICATIONS.slice(1).map((pub, i) => (
-          <VStack key={pub.title} id={`pub-step-${i + 2}`} aria-hidden>
-            {null}
-          </VStack>
-        ))}
+      <VStack gap={5}>
+        <HStack gap={4} vAlign="end" wrap="wrap">
+          <Heading level={3}>Selected publications</Heading>
+          <Link href={LINKS.scholar} isExternalLink weight="medium" type="supporting">
+            Full list on Google Scholar
+          </Link>
+        </HStack>
+        <HStack gap={10} vAlign="start">
+          <StackItem size="fill">
+            <VStack as="ol" id={LIST_ID} gap={10} maxWidth={760} aria-label="Selected publications">
+              {PUBLICATIONS.map((pub, i) => (
+                <Reference key={pub.title} pub={pub} index={i} isActive={i === current} />
+              ))}
+            </VStack>
+          </StackItem>
+          <PlainWords index={current} />
+        </HStack>
       </VStack>
     </VStack>
   );

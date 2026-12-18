@@ -94,20 +94,24 @@ const personLd = {
       @media (max-width: 899px) {
         #header-identity { display: none; }
       }
-      /* Selected publications (components/Research.tsx). On wide, tall
-         screens the section pins below the 48px header. After it come four
-         invisible spacers, one per paper after the first, each 80svh of
-         scrolling; a wheel or trackpad flick moves one paper at a time
-         (components/scroll.ts useWheelSteps). The plain-words panel shows only
-         there; elsewhere each paper folds its summary open under itself. In
-         both, the current paper's picture is in colour and the others grey. */
-      #paper-summary,
-      [id^="pub-step-"] { display: none; }
+      /* Selected publications (components/Research.tsx). The list scrolls
+         with the page. On screens wide and tall enough to hold it, the
+         plain-words panel sits beside the list and stays in view below the
+         48px header while the list scrolls past; elsewhere each paper folds
+         its summary open under itself. In both, the current paper's picture
+         is in colour and the others grey. */
+      #paper-summary { display: none; }
       @media (min-width: 1024px) and (min-height: 740px) {
-        #publications-stage { position: sticky; top: 48px; height: calc(100svh - 48px); }
-        [id^="pub-step-"] { display: block; height: 80svh; }
-        #paper-summary { display: flex; }
+        #paper-summary {
+          display: flex;
+          position: sticky;
+          top: calc(48px + var(--spacing-8));
+          align-self: flex-start;
+        }
         [id^="pub-plain-"] { display: none; }
+        /* Room under the list for the panel to hold still while the papers
+           take their turns in it (components/scroll.ts usePanelStep). */
+        #publication-list { padding-bottom: 16rem; }
       }
       img[data-tone] { transition: filter 400ms ease, opacity 400ms ease; }
       img[data-tone="grey"] { filter: grayscale(1); opacity: 0.55; }
