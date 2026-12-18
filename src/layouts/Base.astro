@@ -82,15 +82,17 @@ const personLd = {
         #header-identity { display: none; }
       }
       /* Selected publications (components/Research.tsx). On wide, tall
-         screens the section pins below the 48px header while the track
-         scrolls past: one step of 45svh for each paper after the first (five
-         papers, four steps). The plain-words panel shows only there; elsewhere
-         each paper folds its summary open under itself. In both, the current
-         paper's picture is in colour and the others are grey. */
-      #paper-summary { display: none; }
+         screens the section pins below the 48px header. After it come four
+         invisible spacers, one per paper after the first, each 80svh of
+         scrolling; a wheel or trackpad flick moves one paper at a time
+         (components/scroll.ts useWheelSteps). The plain-words panel shows only
+         there; elsewhere each paper folds its summary open under itself. In
+         both, the current paper's picture is in colour and the others grey. */
+      #paper-summary,
+      [id^="pub-step-"] { display: none; }
       @media (min-width: 1024px) and (min-height: 740px) {
-        #publications-track { height: calc(100svh - 48px + 4 * 45svh); }
         #publications-stage { position: sticky; top: 48px; height: calc(100svh - 48px); }
+        [id^="pub-step-"] { display: block; height: 80svh; }
         #paper-summary { display: flex; }
         [id^="pub-plain-"] { display: none; }
       }

@@ -127,8 +127,9 @@ export type Publication = {
   venue: string;
   year: number;
   image: {name: string; alt: string; subject: string};
-  // A plain-language summary, written from the paper's own abstract: one
-  // headline figure, then the problem, what was done and what was found.
+  // A plain-language summary written from the paper itself: one fact that
+  // shows why the problem matters, then the problem, what was done and what
+  // was found.
   summary: {
     figure: {value: string; label: string};
     problem: string;
@@ -144,15 +145,15 @@ export const PUBLICATIONS: Publication[] = [
     authors: 'Mark White, Megan L. Mills, Laura M. Millett, …, Ekansh Chauhan, et al.',
     venue: 'Nature',
     year: 2026,
-    image: {name: 'mapk', subject: 'The large intestine', alt: 'Illustration of the large intestine highlighting colorectal cancer'},
+    image: {name: 'mapk', subject: 'Bowel cancer', alt: 'Illustration of the large intestine highlighting colorectal cancer'},
     summary: {
-      figure: {value: '4 days', label: 'for bowel tumour cells in mice to change identity under a KRAS-blocking drug'},
+      figure: {value: 'Half', label: 'or more of all bowel cancers are driven by the faulty growth genes these new drugs target'},
       problem:
-        'New drugs block the MAPK growth signal behind many bowel cancers (KRAS is mutated in 40–50% of them, BRAF in 10%), but tumours usually stop responding.',
+        'Many bowel cancers are driven by faulty genes that keep a cell’s “grow” switch stuck on. New drugs turn that switch off, but tumours usually find a way around them and keep growing.',
       approach:
-        'In mouse models of advanced bowel cancer, the team followed tumour cells under these drugs with single-cell and spatial gene-expression maps.',
+        'Working with mice that develop bowel cancer, the team read which genes each tumour cell was using, cell by cell and mapped across the tumour, before and after treatment.',
       result:
-        'Instead of dying, the cells switch to a different stem-like state that keeps dividing. Early metastases, before that flexibility develops, responded almost completely, and tumours that cannot switch (with RNF43 mutations) respond strongly, explaining exceptional responses seen in some patients.',
+        'Within 4 days the cancer cells change identity instead of dying, becoming a different, stem-cell-like type that the drug cannot stop. Small, early tumours that had spread had not yet learned this trick and almost vanished with treatment, which points to treating earlier, or blocking the switch, to make these drugs work.',
     },
     links: [{label: 'Paper', href: 'https://www.nature.com/articles/s41586-025-09916-w'}],
   },
@@ -161,15 +162,15 @@ export const PUBLICATIONS: Publication[] = [
     authors: 'Ekansh Chauhan, Anila Sharma, Amit Sharma, et al.',
     venue: 'Journal of Pathology Informatics',
     year: 2025,
-    image: {name: 'her2', subject: 'Breast tissue, HER2 stained', alt: 'HER2-stained breast tissue slide with a patch grid and magnified view'},
+    image: {name: 'her2', subject: 'Breast cancer', alt: 'HER2-stained breast tissue slide with a patch grid and magnified view'},
     summary: {
-      figure: {value: '83.52%', label: 'F1 score for sorting HER2 into 0, low and high, ahead of every other method we tested'},
+      figure: {value: 'No. 1', label: 'most common cancer among women worldwide, and this one protein test helps decide each patient’s treatment'},
       problem:
-        'Breast cancer treatment depends on scoring the HER2 marker as 0, low or high, and new drugs may help HER2-low patients. Scoring by eye is slow, and pathologists often disagree.',
+        'Which drug a breast cancer patient gets depends partly on how much of one protein sits on their cancer cells: none, a little or a lot. Newer drugs can help the “a little” group, but judging this by eye under a microscope is slow, and experts often disagree.',
       approach:
-        'We built a dataset of HER2 slides from 500 patients, each scored by two pathologists, and compared three kinds of deep learning model: whole-slide, slide-as-a-bag-of-patches and patch-by-patch.',
+        'We collected stained tissue slides from 500 breast cancer patients, each scored by two pathologists, and taught computer models to give the same three-level score.',
       result:
-        'The simplest won: a network that looks at the whole slide at low resolution, steady across ten test splits. Its remaining mistakes sit between HER2-0 and HER2-low, where the staining differences are subtle.',
+        'The best model matched the pathologists on about 5 slides in 6. It looked at the whole slide at once, in low detail, rather than zooming into small pieces, and stayed consistent across repeated tests. Its mistakes were mostly between “none” and “a little”, where the differences in staining are faint.',
     },
     links: [
       {label: 'Paper', href: 'https://doi.org/10.1016/j.jpi.2025.100529'},
@@ -177,20 +178,19 @@ export const PUBLICATIONS: Publication[] = [
     ],
   },
   {
-    title:
-      'Multiple Instance Learning for Glioma Subtype, Grading and IHC biomarkers using H&E Stained WSIs: An Indian Cohort Study',
+    title: 'IPD-Brain: An Indian histopathology dataset for glioma subtype classification',
     authors: 'Ekansh Chauhan, Amit Sharma, Megha S Uppin, C.V. Jawahar & P.K. Vinod',
     venue: 'Nature Scientific Data',
     year: 2024,
-    image: {name: 'ipd_brain', subject: 'The brain', alt: 'Cross-section of a human brain with histopathology-style cellular detail'},
+    image: {name: 'ipd_brain', subject: 'Brain tumours', alt: 'Cross-section of a human brain with histopathology-style cellular detail'},
     summary: {
-      figure: {value: '92.64%', label: 'AUC for telling low- from high-grade glioma, from a routine tissue slide'},
+      figure: {value: '12–15 months', label: 'typical survival for the most aggressive of these brain tumours, even with intensive treatment'},
       problem:
-        'Diagnosing gliomas combines what the tissue looks like with molecular tests on extra stained slides, and most public brain-tumour slide collections use frozen tissue with poorer detail, from a narrow range of populations.',
+        'The most common brain tumours are diagnosed from how the tissue looks under a microscope, plus extra lab tests. Computer models could help, but the shared collections they learn from mostly come from a narrow range of patients, often with poorer-quality tissue.',
       approach:
-        'We released IPD-Brain: 547 high-quality slides from 367 Indian patients, perhaps the largest such collection in Asia, with clinical details and biomarker results for each, open to all researchers.',
+        'We scanned and published 547 high-quality tissue slides from 367 patients in India, one of the largest such collections in Asia, with each patient’s diagnosis and test results, free for any researcher to use.',
       result:
-        'Models trained on it read glioma subtype, grade and biomarkers such as Ki67 straight from the routine slide, without the extra stains.',
+        'Models trained on it could tell a tumour’s type and grade, and predict some of those extra lab results, from the standard slide alone. They sorted tumours into low or high grade (less or more aggressive) correctly about 9 times in 10.',
     },
     links: [
       {label: 'Paper', href: 'https://doi.org/10.1038/s41597-024-04225-9'},
@@ -202,14 +202,14 @@ export const PUBLICATIONS: Publication[] = [
     authors: 'Amit Sharma, Ekansh Chauhan, Megha S Uppin, Liza Rajasekhar, C.V. Jawahar & P.K. Vinod',
     venue: 'MIDL',
     year: 2024,
-    image: {name: 'lupus', subject: 'The kidney', alt: 'Anatomical cross-section illustration of a kidney'},
+    image: {name: 'lupus', subject: 'Lupus and the kidney', alt: 'Anatomical cross-section illustration of a kidney'},
     summary: {
-      figure: {value: '91%', label: 'AUC in telling the membranous and diffuse classes of lupus nephritis apart'},
+      figure: {value: 'Up to half', label: 'of adults with lupus develop kidney disease, and 1 to 3 in 10 of them go on to kidney failure (US National Institutes of Health)'},
       problem:
-        'Classifying lupus nephritis, kidney damage caused by lupus, has meant experts labelling every glomerulus (the kidney’s tiny filters) on each slide, which is slow and hard to scale.',
+        'Lupus is a disease in which the immune system attacks the body, and it can damage the kidneys. Doctors classify that damage from a kidney biopsy, which has meant experts marking up each of the kidney’s tiny filters by hand: slow work that is hard to scale.',
       approach:
-        'LupusNet learns from a single label per slide. We trained it on the largest multi-stained lupus nephritis slide dataset of its kind, from Indian patients.',
-      result: 'Without any glomerulus-level labels it reached an F1 score of 77.3% and an accuracy of 81.1%.',
+        'We built LupusNet, a model that learns from a single label for the whole biopsy slide, and trained it on the largest collection of its kind, from patients in India.',
+      result: 'Without any of that marking by hand, it told the two main types of damage apart about four times out of five.',
     },
     links: [
       {label: 'Paper', href: 'https://openreview.net/forum?id=c1AfNZoSyQ'},
@@ -221,15 +221,15 @@ export const PUBLICATIONS: Publication[] = [
     authors: 'Ekansh Chauhan, Swathi Guptha, Likith Reddy & Bapi Raju',
     venue: 'MICCAI Workshop (FAIR)',
     year: 2022,
-    image: {name: 'lrhnet', subject: 'The heart', alt: 'Cross-sectional illustration of a human heart'},
+    image: {name: 'lrhnet', subject: 'Heart disease', alt: 'Cross-sectional illustration of a human heart'},
     summary: {
-      figure: {value: '106×', label: 'fewer parameters than the large model it learns from'},
+      figure: {value: '17.9 million', label: 'people died of heart and blood-vessel disease in one year, about a third of all deaths worldwide (WHO)'},
       problem:
-        'Heart disease causes about a third of deaths worldwide. Spotting it in an ECG usually takes 12 electrodes and large models that need a lot of memory, out of reach for wearables.',
+        'A heart trace (ECG) can reveal heart disease early, but the usual test uses 12 sensors on the body, and the AI models that read it need far more computing power than a wearable has.',
       approach:
-        'LRH-Net is a network of just 84,516 parameters that reads fewer leads and is taught by larger “teacher” models trained on all twelve. We trained and tested it on 43,101 ECGs covering 24 conditions.',
+        'We built a tiny model that reads fewer sensors and learns from bigger “teacher” models that had seen all twelve, like a student learning from experts. We tested it on 43,101 heart recordings covering 24 conditions.',
       result:
-        'It runs 76% faster than its teacher, and the teaching lifted its performance on fewer leads by up to 3.25%: small enough for a wearable device.',
+        'It is 106 times smaller and runs 76% faster than its teacher, and learning from the teachers made it up to 3.25% better at reading fewer sensors: small enough for a wearable device.',
     },
     links: [
       {label: 'Paper', href: 'https://link.springer.com/chapter/10.1007/978-3-031-18523-6_18'},

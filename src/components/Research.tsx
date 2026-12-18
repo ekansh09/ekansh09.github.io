@@ -6,7 +6,7 @@ import {AspectRatio} from '@astryxdesign/core/AspectRatio';
 import {Collapsible} from '@astryxdesign/core/Collapsible';
 import {Divider} from '@astryxdesign/core/Divider';
 import {useMediaQuery} from '@astryxdesign/core/hooks';
-import {useEffect, useRef, useState} from 'react';
+import {useEffect, useRef} from 'react';
 import {
   LINKS,
   NEWS,
@@ -16,7 +16,7 @@ import {
   type Publication,
 } from '../data/site';
 import {Authors, Rich, SectionTitle} from './shared';
-import {prefersReducedMotion, useFollowedItem, usePinnedStep} from './scroll';
+import {prefersReducedMotion, useFollowedItem, usePinnedStep, useWheelSteps} from './scroll';
 
 // Structural widths: the reference number, the small publication picture and
 // the date column of the news list.
@@ -36,6 +36,9 @@ const NEWS_TEXT_WIDTH = 'min(100%, 720px)';
 //           paper's plain-words summary folds open under it.
 const PIN_QUERY = '(min-width: 1024px) and (min-height: 740px)';
 const SUMMARY_WIDTH = 'clamp(320px, 32vw, 420px)';
+// Pinned panels on shorter or narrower windows set the fact smaller and closer,
+// so the whole paper stays on screen at 1024×740.
+const ROOMY_QUERY = '(min-width: 1280px) and (min-height: 860px)';
 const TRACK_ID = 'publications-track';
 const STAGE_ID = 'publications-stage';
 const LIST_ID = 'publication-list';
@@ -112,34 +115,7 @@ function Reference({pub, index, isActive}: {pub: Publication; index: number; isA
   );
 }
 
-const FIGURE_COUNT_MS = 700;
 const SUMMARY_PART = 'summary-part';
-
-/** The headline figure counts up to its value when a paper becomes current. */
-function useCountUp(value: string, key: number) {
-  const [shown, setShown] = useState(value);
-  useEffect(() => {
-    // Only plain figures count ("83.52%", "547", "106×"); ranges stay as written.
-    const match = /^(\d+(?:\.\d+)?)(\D*)$/.exec(value);
-    if (!match || prefersReducedMotion()) {
-      setShown(value);
-      return;
-    }
-    const target = parseFloat(match[1]);
-    const decimals = match[1].split('.')[1]?.length ?? 0;
-    const start = performance.now();
-    let frame = 0;
-    const tick = (now: number) => {
-      const t = Math.min(1, (now - start) / FIGURE_COUNT_MS);
-      const eased = 1 - Math.pow(1 - t, 3);
-      setShown(`${(target * eased).toFixed(decimals)}${match[2]}`);
-      if (t < 1) frame = requestAnimationFrame(tick);
-    };
-    frame = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(frame);
-  }, [value, key]);
-  return shown;
-}
 
 function SummaryParts({pub}: {pub: Publication}) {
   const parts = [
@@ -165,13 +141,13 @@ function SummaryParts({pub}: {pub: Publication}) {
 
 /**
  * Beside the pinned list on wide screens: the current paper in plain words.
- * Its headline figure counts up and the three parts rise in one after another
- * each time the reader moves to the next paper.
+ * A fact that shows why the problem matters, then the problem, what was done
+ * and what was found, rising in one after another when the paper changes.
  */
 function PlainWords({index}: {index: number}) {
   const pub = PUBLICATIONS[index];
-  const figure = useCountUp(pub.summary.figure.value, index);
   const isFirst = useRef(true);
+  const isRoomy = useMediaQuery(ROOMY_QUERY);
 
   useEffect(() => {
     if (isFirst.current) {
@@ -191,7 +167,7 @@ function PlainWords({index}: {index: number}) {
   }, [index]);
 
   return (
-    <VStack as="aside" id="paper-summary" gap={6} width={SUMMARY_WIDTH} aria-label={`Paper [${index + 1}] in plain words`}>
+    <VStack as="aside" id="paper-summary" gap={isRoomy ? 6 : 4} width={SUMMARY_WIDTH} aria-label={`Paper [${index + 1}] in plain words`}>
       <Text type="supporting" color="secondary">
         <Text type="inherit" color="primary" weight="semibold">
           In plain words
@@ -204,8 +180,8 @@ function PlainWords({index}: {index: number}) {
         {pub.image.subject}
       </Text>
       <VStack gap={1} id="summary-figure">
-        <Text type="display-2" color="accent" hasTabularNumbers>
-          {figure}
+        <Text type={isRoomy ? 'display-2' : 'display-3'} color="accent" hasTabularNumbers>
+          {pub.summary.figure.value}
         </Text>
         <Text color="secondary" textWrap="pretty">
           {pub.summary.figure.label}
@@ -220,6 +196,7 @@ function PlainWords({index}: {index: number}) {
 export function Research() {
   const isPinned = useMediaQuery(PIN_QUERY);
   const step = usePinnedStep(TRACK_ID, STAGE_ID, PUBLICATIONS.length, isPinned);
+  useWheelSteps(TRACK_ID, STAGE_ID, PUBLICATIONS.length, isPinned);
   const followed = useFollowedItem(LIST_ID, !isPinned);
   const current = isPinned ? step : followed;
   return (
@@ -267,6 +244,11 @@ export function Research() {
             <PlainWords index={current} />
           </HStack>
         </VStack>
+        {PUBLICATIONS.slice(1).map((pub, i) => (
+          <VStack key={pub.title} id={`pub-step-${i + 2}`} aria-hidden>
+            {null}
+          </VStack>
+        ))}
       </VStack>
     </VStack>
   );
